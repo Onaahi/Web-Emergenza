@@ -1,0 +1,3723 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Emergenza Ingeniería - Portal de Salud y Seguridad en el Trabajo (SST) para directivos y Project Managers de Industria, Minería y Energía. Gestión de cumplimiento normativo y asesoría técnica.">
+    <title>Emergenza Ingeniería | Salud y Seguridad en el Trabajo (SST)</title>
+    
+    <!-- Fuentes de Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* ==========================================
+           1. SISTEMA DE DISEÑO & VARIABLES
+           ========================================== */
+        :root {
+            --primary: #7a0d18;         /* Rojo Oscuro Corporativo */
+            --primary-light: #fde8e8;   /* Fondo Rojo Suave */
+            --primary-accent: #b3001e;  /* Rojo Vibrante de Interacción */
+            --primary-hover: #5c0a12;   /* Rojo Oscuro Profundo */
+            --dark-bg: #0f172a;         /* Gris Azulado Muy Oscuro (Slate 900) */
+            --dark-card: #1e293b;       /* Slate 800 */
+            --neutral-light: #f8fafc;   /* Slate 50 */
+            --neutral-border: #e2e8f0;  /* Slate 200 */
+            --text-main: #1e293b;       /* Slate 800 para lectura principal */
+            --text-dark: #0f172a;       /* Slate 900 */
+            --text-muted: #64748b;      /* Slate 500 para texto secundario */
+            --white: #ffffff;
+            
+            /* Estados Normativos */
+            --success: #059669;         /* Verde Cumplimiento (Permitido) */
+            --success-light: #ecfdf5;
+            --danger: #dc2626;          /* Rojo Incumplimiento (Prohibido) */
+            --danger-light: #fef2f2;
+            --warning: #d97706;         /* Ámbar Advertencia */
+            --warning-light: #fffbeb;
+
+            /* Tipografías */
+            --font-title: 'Outfit', sans-serif;
+            --font-body: 'Inter', sans-serif;
+            
+            /* Efectos */
+            --shadow-sm: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+            --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+            --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+            --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --border-radius-sm: 6px;
+            --border-radius-md: 12px;
+            --border-radius-lg: 20px;
+        }
+
+        /* ==========================================
+           2. ESTILOS GENERALES Y RESET
+           ========================================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: var(--font-body);
+            color: var(--text-main);
+            background-color: var(--neutral-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: var(--font-title);
+            color: var(--text-dark);
+            font-weight: 700;
+            line-height: 1.25;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition-smooth);
+        }
+
+        button, input, select, textarea {
+            font-family: inherit;
+            font-size: inherit;
+            border: none;
+            outline: none;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .section-padding {
+            padding: 6rem 0;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 4rem auto;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background-color: var(--primary);
+            border-radius: 2px;
+        }
+
+        .section-subtitle {
+            font-size: 1.125rem;
+            color: var(--text-muted);
+            font-weight: 400;
+        }
+
+        /* ==========================================
+           3. BOTONES Y COMPONENTES REUTILIZABLES
+           ========================================== */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.875rem 1.75rem;
+            font-weight: 600;
+            font-size: 0.95rem;
+            border-radius: var(--border-radius-sm);
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: var(--white);
+            border: 2px solid var(--primary);
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-accent);
+            border-color: var(--primary-accent);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--text-dark);
+            border: 2px solid var(--neutral-border);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--white);
+            border-color: var(--primary);
+            color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline-white {
+            background-color: transparent;
+            color: var(--white);
+            border: 2px solid var(--white);
+        }
+
+        .btn-outline-white:hover {
+            background-color: var(--white);
+            color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.35rem 0.75rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            border-radius: 50px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .badge-primary {
+            background-color: var(--primary-light);
+            color: var(--primary);
+        }
+
+        /* ==========================================
+           4. CABECERA (HEADER) Y NAVEGACIÓN
+           ========================================== */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--neutral-border);
+            transition: var(--transition-smooth);
+        }
+
+        .header.scrolled {
+            box-shadow: var(--shadow-md);
+            padding: 0.5rem 0;
+        }
+
+        .nav-wrapper {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 80px;
+            transition: var(--transition-smooth);
+        }
+
+        .header.scrolled .nav-wrapper {
+            height: 70px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-family: var(--font-title);
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-accent) 100%);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            box-shadow: 0 4px 10px rgba(122, 13, 24, 0.3);
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo-title {
+            font-size: 1.35rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            color: var(--text-dark);
+            line-height: 1;
+        }
+
+        .logo-tag {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--primary);
+            font-weight: 700;
+            margin-top: 0.15rem;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 2.25rem;
+            list-style: none;
+        }
+
+        .nav-link {
+            font-weight: 500;
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            position: relative;
+            padding: 0.5rem 0;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: var(--primary);
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary);
+            transition: var(--transition-smooth);
+        }
+
+        .nav-link:hover::after, .nav-link.active::after {
+            width: 100%;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        /* Menú Mobile */
+        .mobile-menu-btn {
+            display: none;
+            flex-direction: column;
+            justify-content: space-between;
+            width: 30px;
+            height: 21px;
+            background: transparent;
+            cursor: pointer;
+            z-index: 1001;
+        }
+
+        .mobile-menu-btn span {
+            display: block;
+            width: 100%;
+            height: 3px;
+            background-color: var(--text-dark);
+            border-radius: 3px;
+            transition: var(--transition-smooth);
+        }
+
+        /* ==========================================
+           5. HERO SECTION
+           ========================================== */
+        .hero {
+            position: relative;
+            background-color: var(--dark-bg);
+            color: var(--white);
+            padding: 10rem 0 7rem 0;
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        /* Capa con gradiente y gráfico de fondo */
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 80% 20%, rgba(122, 13, 24, 0.25) 0%, transparent 50%),
+                radial-gradient(circle at 10% 80%, rgba(15, 23, 42, 0.8) 0%, transparent 100%);
+            z-index: 1;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.05;
+            background-image: radial-gradient(var(--white) 1px, transparent 1px);
+            background-size: 24px 24px;
+            z-index: 1;
+        }
+
+        .hero .container {
+            position: relative;
+            z-index: 2;
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .hero-content {
+            max-width: 700px;
+        }
+
+        .hero-badge {
+            background-color: rgba(122, 13, 24, 0.4);
+            border: 1px solid rgba(254, 226, 226, 0.2);
+            color: #fca5a5;
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+        }
+
+        .hero-badge span {
+            width: 8px;
+            height: 8px;
+            background-color: var(--primary-accent);
+            border-radius: 50%;
+            display: inline-block;
+            box-shadow: 0 0 8px var(--primary-accent);
+            animation: pulse-ring 2s infinite;
+        }
+
+        @keyframes pulse-ring {
+            0% { transform: scale(0.85); opacity: 0.5; }
+            50% { transform: scale(1.15); opacity: 1; }
+            100% { transform: scale(0.85); opacity: 0.5; }
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: var(--white);
+            line-height: 1.15;
+            margin-bottom: 1.5rem;
+            letter-spacing: -0.01em;
+        }
+
+        .hero-title span {
+            background: linear-gradient(to right, #ffffff 40%, #ff8a8a 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-description {
+            font-size: 1.15rem;
+            color: #cbd5e1;
+            margin-bottom: 2.5rem;
+            line-height: 1.7;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1.25rem;
+            flex-wrap: wrap;
+        }
+
+        .hero-visual {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Gráfico técnico abstracto premium */
+        .tech-shield-wrapper {
+            position: relative;
+            width: 320px;
+            height: 320px;
+            background: radial-gradient(circle, rgba(122, 13, 24, 0.15) 0%, transparent 70%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .tech-shield-wrapper::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border: 1px dashed rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            animation: rotate-clockwise 40s linear infinite;
+        }
+
+        .tech-shield-wrapper::after {
+            content: '';
+            position: absolute;
+            width: 80%;
+            height: 80%;
+            border: 2px dashed rgba(183, 0, 30, 0.2);
+            border-radius: 50%;
+            animation: rotate-counter 25s linear infinite;
+        }
+
+        @keyframes rotate-clockwise {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes rotate-counter {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(-360deg); }
+        }
+
+        .tech-shield-core {
+            width: 160px;
+            height: 160px;
+            background: rgba(15, 23, 42, 0.6);
+            border: 3px solid var(--primary);
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 30px rgba(122, 13, 24, 0.4), inset 0 0 15px rgba(122, 13, 24, 0.2);
+            z-index: 2;
+            transform: rotate(45deg);
+        }
+
+        .tech-shield-content {
+            transform: rotate(-45deg);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: var(--white);
+        }
+
+        .tech-shield-icon {
+            width: 48px;
+            height: 48px;
+            color: var(--white);
+            margin-bottom: 0.25rem;
+        }
+
+        .tech-shield-text {
+            font-family: var(--font-title);
+            font-size: 0.95rem;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+
+        /* Estadísticas de confianza del Hero */
+        .hero-stats {
+            grid-column: span 2;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            margin-top: 4rem;
+            padding-top: 3rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .stat-item {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .stat-number {
+            font-size: 2.25rem;
+            font-family: var(--font-title);
+            font-weight: 800;
+            color: var(--white);
+            line-height: 1;
+            margin-bottom: 0.25rem;
+        }
+
+        .stat-number span {
+            color: var(--primary-accent);
+        }
+
+        .stat-label {
+            font-size: 0.875rem;
+            color: #94a3b8;
+        }
+
+        /* ==========================================
+           6. SECCIONES TEMÁTICAS (NORMAS SST POR SECTOR)
+           ========================================== */
+        .normas-section {
+            background-color: var(--white);
+        }
+
+        /* Estructura de Pestañas (Tabs) */
+        .tabs-container {
+            background: var(--neutral-light);
+            padding: 0.5rem;
+            border-radius: var(--border-radius-md);
+            display: flex;
+            justify-content: center;
+            max-width: 650px;
+            margin: 0 auto 3rem auto;
+            border: 1px solid var(--neutral-border);
+        }
+
+        .tab-btn {
+            background: transparent;
+            flex: 1;
+            padding: 1rem 1.5rem;
+            font-family: var(--font-title);
+            font-weight: 700;
+            font-size: 1.05rem;
+            color: var(--text-muted);
+            cursor: pointer;
+            border-radius: var(--border-radius-sm);
+            transition: var(--transition-smooth);
+            text-align: center;
+        }
+
+        .tab-btn:hover {
+            color: var(--primary);
+        }
+
+        .tab-btn.active {
+            background-color: var(--primary);
+            color: var(--white);
+            box-shadow: var(--shadow-md);
+        }
+
+        /* Contenido de Pestañas */
+        .tab-panel {
+            display: none;
+            opacity: 0;
+            transform: translateY(15px);
+            transition: opacity 0.4s ease, transform 0.4s ease;
+        }
+
+        .tab-panel.active {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 4rem;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .sector-info {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .sector-title {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: var(--text-dark);
+        }
+
+        .sector-normative-badge {
+            align-self: flex-start;
+            margin-bottom: 1.5rem;
+            background-color: rgba(122, 13, 24, 0.08);
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 0.8rem;
+            padding: 0.4rem 0.8rem;
+            border-radius: 4px;
+            border-left: 3px solid var(--primary);
+            text-transform: uppercase;
+        }
+
+        .sector-desc {
+            font-size: 1.05rem;
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+        }
+
+        .sector-protocols-list {
+            display: grid;
+            gap: 1.5rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .protocol-item {
+            display: flex;
+            gap: 1rem;
+            align-items: flex-start;
+        }
+
+        .protocol-icon {
+            width: 24px;
+            height: 24px;
+            color: var(--primary);
+            flex-shrink: 0;
+            margin-top: 0.15rem;
+        }
+
+        .protocol-details h4 {
+            font-size: 1.1rem;
+            margin-bottom: 0.25rem;
+            color: var(--text-dark);
+        }
+
+        .protocol-details p {
+            font-size: 0.925rem;
+            color: var(--text-muted);
+        }
+
+        /* Tarjeta de Autodiagnóstico Lateral */
+        .checklist-card {
+            background-color: var(--neutral-light);
+            border: 1px solid var(--neutral-border);
+            border-radius: var(--border-radius-md);
+            padding: 2.5rem;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .checklist-header {
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid var(--neutral-border);
+            padding-bottom: 1rem;
+        }
+
+        .checklist-tag {
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            display: block;
+            margin-bottom: 0.25rem;
+        }
+
+        .checklist-title {
+            font-size: 1.25rem;
+            color: var(--text-dark);
+        }
+
+        .checklist-items {
+            list-style: none;
+            display: grid;
+            gap: 1.25rem;
+            margin-bottom: 2rem;
+        }
+
+        .checklist-checkbox-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            cursor: pointer;
+            font-size: 0.95rem;
+            color: var(--text-main);
+            transition: var(--transition-smooth);
+        }
+
+        .checklist-checkbox-item:hover {
+            color: var(--text-dark);
+        }
+
+        .custom-checkbox {
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--text-muted);
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: var(--transition-smooth);
+            margin-top: 0.15rem;
+        }
+
+        .custom-checkbox svg {
+            width: 12px;
+            height: 12px;
+            color: var(--white);
+            display: none;
+        }
+
+        /* Checkbox oculto real */
+        .checklist-checkbox-item input {
+            display: none;
+        }
+
+        .checklist-checkbox-item input:checked + .custom-checkbox {
+            background-color: var(--success);
+            border-color: var(--success);
+        }
+
+        .checklist-checkbox-item input:checked + .custom-checkbox svg {
+            display: block;
+        }
+
+        .checklist-checkbox-item input:checked ~ span {
+            text-decoration: line-through;
+            color: var(--text-muted);
+        }
+
+        .checklist-result {
+            background-color: var(--white);
+            border-radius: var(--border-radius-sm);
+            padding: 1rem;
+            border-left: 4px solid var(--warning);
+            font-size: 0.875rem;
+            color: var(--text-dark);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .checklist-result svg {
+            width: 20px;
+            height: 20px;
+            color: var(--warning);
+            flex-shrink: 0;
+        }
+
+        /* ==========================================
+           7. GUÍA INTERACTIVA (PERMITIDO VS PROHIBIDO)
+           ========================================== */
+        .compliance-section {
+            background-color: var(--neutral-light);
+            border-top: 1px solid var(--neutral-border);
+            border-bottom: 1px solid var(--neutral-border);
+        }
+
+        /* Barra de herramientas / buscador */
+        .compliance-toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .search-box {
+            position: relative;
+            flex: 1;
+            max-width: 450px;
+            min-width: 280px;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 0.85rem 1.25rem 0.85rem 3rem;
+            background-color: var(--white);
+            border: 1px solid var(--neutral-border);
+            border-radius: var(--border-radius-sm);
+            font-size: 0.95rem;
+            color: var(--text-dark);
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition-smooth);
+        }
+
+        .search-input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(122, 13, 24, 0.15);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 1.15rem;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 18px;
+            height: 18px;
+            color: var(--text-muted);
+        }
+
+        .filter-tags {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-tag {
+            background-color: var(--white);
+            border: 1px solid var(--neutral-border);
+            padding: 0.5rem 1.15rem;
+            border-radius: 50px;
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: var(--transition-smooth);
+        }
+
+        .filter-tag:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .filter-tag.active {
+            background-color: var(--primary);
+            color: var(--white);
+            border-color: var(--primary);
+        }
+
+        /* Grid de Guías */
+        .compliance-grid {
+            display: grid;
+            gap: 2.5rem;
+        }
+
+        .compliance-card {
+            background-color: var(--white);
+            border-radius: var(--border-radius-md);
+            box-shadow: var(--shadow-sm);
+            overflow: hidden;
+            border: 1px solid var(--neutral-border);
+            transition: var(--transition-smooth);
+        }
+
+        .compliance-card:hover {
+            box-shadow: var(--shadow-md);
+            transform: translateY(-2px);
+        }
+
+        .compliance-card-header {
+            background-color: #fafbfc;
+            border-bottom: 1px solid var(--neutral-border);
+            padding: 1.5rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .compliance-card-title {
+            font-size: 1.35rem;
+            color: var(--text-dark);
+        }
+
+        .compliance-card-tag {
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--primary-accent);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .compliance-card-body {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+        }
+
+        /* Columnas Permitido vs No Permitido */
+        .compliance-col {
+            padding: 2rem;
+            position: relative;
+        }
+
+        .compliance-col-permitido {
+            border-right: 1px solid var(--neutral-border);
+            background-color: rgba(5, 150, 105, 0.01);
+        }
+
+        .compliance-col-prohibido {
+            background-color: rgba(220, 38, 38, 0.01);
+        }
+
+        .compliance-status-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 1.25rem;
+        }
+
+        .compliance-col-permitido .compliance-status-label {
+            color: var(--success);
+        }
+
+        .compliance-col-prohibido .compliance-status-label {
+            color: var(--danger);
+        }
+
+        .compliance-status-label svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        .compliance-text {
+            font-size: 0.95rem;
+            color: var(--text-main);
+            margin-bottom: 1.5rem;
+        }
+
+        .compliance-list {
+            list-style: none;
+            display: grid;
+            gap: 0.75rem;
+        }
+
+        .compliance-list-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .compliance-list-item::before {
+            content: "•";
+            color: var(--text-muted);
+            font-size: 1.2rem;
+            line-height: 1;
+            margin-top: -0.1rem;
+        }
+
+        .compliance-col-permitido .compliance-list-item strong {
+            color: var(--success);
+        }
+
+        .compliance-col-prohibido .compliance-list-item strong {
+            color: var(--danger);
+        }
+
+        .compliance-card-footer {
+            background-color: var(--neutral-light);
+            border-top: 1px solid var(--neutral-border);
+            padding: 1.25rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .legal-reference {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .legal-reference svg {
+            width: 16px;
+            height: 16px;
+            color: var(--primary);
+        }
+
+        /* ==========================================
+           8. DIRECTORIO / CATÁLOGO DE PROVEEDORES
+           ========================================== */
+        .directorio-section {
+            background-color: var(--white);
+        }
+
+        .directorio-toolbar {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 2rem;
+            margin-bottom: 3rem;
+            align-items: center;
+        }
+
+        .directorio-filters {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .directorio-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .provider-card {
+            background-color: var(--white);
+            border: 1px solid var(--neutral-border);
+            border-radius: var(--border-radius-md);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition-smooth);
+        }
+
+        .provider-card:hover {
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-4px);
+            border-color: rgba(122, 13, 24, 0.2);
+        }
+
+        .provider-header {
+            padding: 2rem 2rem 1.25rem 2rem;
+            border-bottom: 1px solid var(--neutral-border);
+            position: relative;
+        }
+
+        .provider-category-badge {
+            background-color: rgba(15, 23, 42, 0.05);
+            color: var(--text-muted);
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            padding: 0.3rem 0.6rem;
+            border-radius: 4px;
+            display: inline-block;
+            margin-bottom: 0.75rem;
+        }
+
+        .provider-name {
+            font-size: 1.35rem;
+            color: var(--text-dark);
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+        }
+
+        .provider-location {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 0.35rem;
+        }
+
+        .provider-location svg {
+            width: 14px;
+            height: 14px;
+            color: var(--text-muted);
+        }
+
+        .provider-body {
+            padding: 1.5rem 2rem;
+            flex-grow: 1;
+        }
+
+        .provider-services-title {
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 0.75rem;
+            letter-spacing: 0.05em;
+        }
+
+        .provider-services-list {
+            list-style: none;
+            display: grid;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .provider-service-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+            color: var(--text-main);
+        }
+
+        .provider-service-item svg {
+            width: 16px;
+            height: 16px;
+            color: var(--success);
+        }
+
+        .provider-sectors {
+            display: flex;
+            gap: 0.35rem;
+            flex-wrap: wrap;
+        }
+
+        .provider-sector-tag {
+            font-size: 0.75rem;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            background-color: var(--neutral-light);
+            border: 1px solid var(--neutral-border);
+            color: var(--text-muted);
+        }
+
+        .provider-footer {
+            padding: 1.5rem 2rem;
+            border-top: 1px solid var(--neutral-border);
+            background-color: var(--neutral-light);
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .provider-contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+        }
+
+        .provider-contact-item {
+            font-size: 0.825rem;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .provider-contact-item svg {
+            width: 14px;
+            height: 14px;
+            color: var(--primary);
+        }
+
+        .provider-contact-item a:hover {
+            color: var(--primary-accent);
+        }
+
+        /* ==========================================
+           9. FORMULARIOS DE INTERACCIÓN Y CTA
+           ========================================== */
+        .cta-booking-section {
+            background-color: var(--dark-bg);
+            color: var(--white);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-booking-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 10% 20%, rgba(122, 13, 24, 0.2) 0%, transparent 60%);
+            z-index: 1;
+        }
+
+        .cta-booking-section .container {
+            position: relative;
+            z-index: 2;
+            display: grid;
+            grid-template-columns: 0.9fr 1.1fr;
+            gap: 5rem;
+            align-items: center;
+        }
+
+        .cta-info-side {
+            max-width: 550px;
+        }
+
+        .cta-info-badge {
+            background-color: rgba(220, 38, 38, 0.15);
+            border: 1px solid rgba(220, 38, 38, 0.3);
+            color: #ef4444;
+            margin-bottom: 1.5rem;
+        }
+
+        .cta-title {
+            font-size: 2.5rem;
+            color: var(--white);
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        .cta-description {
+            font-size: 1.05rem;
+            color: #94a3b8;
+            margin-bottom: 2rem;
+        }
+
+        .cta-features {
+            display: grid;
+            gap: 1.25rem;
+            list-style: none;
+        }
+
+        .cta-feature-item {
+            display: flex;
+            gap: 1rem;
+            align-items: flex-start;
+        }
+
+        .cta-feature-icon {
+            width: 24px;
+            height: 24px;
+            background-color: rgba(122, 13, 24, 0.3);
+            color: #ff8a8a;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            padding: 4px;
+        }
+
+        .cta-feature-text h5 {
+            color: var(--white);
+            font-size: 1.05rem;
+            margin-bottom: 0.15rem;
+        }
+
+        .cta-feature-text p {
+            font-size: 0.9rem;
+            color: #64748b;
+        }
+
+        /* Formulario Embebido Premium */
+        .booking-card {
+            background-color: var(--white);
+            border-radius: var(--border-radius-md);
+            padding: 3rem;
+            box-shadow: var(--shadow-xl);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .booking-card-title {
+            font-size: 1.5rem;
+            color: var(--text-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .booking-card-subtitle {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.25rem;
+        }
+
+        .form-col-full {
+            grid-column: span 2;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+        }
+
+        .form-label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .form-input, .form-select, .form-textarea {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            background-color: var(--neutral-light);
+            border: 1px solid var(--neutral-border);
+            border-radius: var(--border-radius-sm);
+            font-size: 0.95rem;
+            color: var(--text-dark);
+            transition: var(--transition-smooth);
+        }
+
+        .form-input:focus, .form-select:focus, .form-textarea:focus {
+            background-color: var(--white);
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(122, 13, 24, 0.15);
+        }
+
+        .form-textarea {
+            resize: vertical;
+            height: 100px;
+        }
+
+        .form-submit-btn {
+            width: 100%;
+            margin-top: 1rem;
+        }
+
+        .form-privacy-note {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            margin-top: 1rem;
+            text-align: center;
+        }
+
+        /* ==========================================
+           10. MODAL DE ASESORÍA Y COTIZACIÓN
+           ========================================== */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(8px);
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+            padding: 1.5rem;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal-container {
+            background-color: var(--white);
+            width: 100%;
+            max-width: 650px;
+            border-radius: var(--border-radius-md);
+            box-shadow: var(--shadow-xl);
+            overflow: hidden;
+            position: relative;
+            transform: scale(0.9);
+            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .modal-overlay.active .modal-container {
+            transform: scale(1);
+        }
+
+        .modal-header {
+            background-color: var(--primary);
+            color: var(--white);
+            padding: 1.75rem 2.5rem;
+            position: relative;
+        }
+
+        .modal-title {
+            color: var(--white);
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .modal-subtitle {
+            color: #fca5a5;
+            font-size: 0.85rem;
+            margin-top: 0.25rem;
+        }
+
+        .modal-close-btn {
+            position: absolute;
+            right: 1.5rem;
+            top: 1.5rem;
+            background: transparent;
+            color: var(--white);
+            opacity: 0.8;
+            cursor: pointer;
+            width: 28px;
+            height: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: var(--transition-smooth);
+        }
+
+        .modal-close-btn:hover {
+            opacity: 1;
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .modal-close-btn svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        .modal-body {
+            padding: 2.5rem;
+        }
+
+        /* Pantalla de éxito en formularios */
+        .form-success-state {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            padding: 2rem 0;
+            animation: scale-up-success 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        @keyframes scale-up-success {
+            from { transform: scale(0.8); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .success-icon-wrapper {
+            width: 80px;
+            height: 80px;
+            background-color: var(--success-light);
+            color: var(--success);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 0 20px rgba(5, 150, 105, 0.15);
+        }
+
+        .success-icon-wrapper svg {
+            width: 42px;
+            height: 42px;
+        }
+
+        .success-title {
+            font-size: 1.75rem;
+            color: var(--text-dark);
+            margin-bottom: 0.75rem;
+        }
+
+        .success-msg {
+            font-size: 1rem;
+            color: var(--text-muted);
+            max-width: 480px;
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+
+        .success-meeting-box {
+            background-color: var(--neutral-light);
+            border: 1px solid var(--neutral-border);
+            border-radius: var(--border-radius-sm);
+            padding: 1.25rem 2rem;
+            margin-bottom: 2rem;
+            width: 100%;
+            text-align: left;
+        }
+
+        .success-meeting-title {
+            font-weight: 700;
+            font-size: 0.95rem;
+            color: var(--text-dark);
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .success-meeting-detail {
+            font-size: 0.9rem;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.35rem;
+        }
+
+        .success-meeting-detail svg {
+            width: 16px;
+            height: 16px;
+            color: var(--primary);
+        }
+
+        /* Pantalla de carga simulada */
+        .form-loading-state {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            padding: 3rem 0;
+        }
+
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 4px solid var(--neutral-border);
+            border-top: 4px solid var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-bottom: 1.5rem;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .loading-text {
+            font-weight: 600;
+            color: var(--text-dark);
+            font-size: 1.1rem;
+        }
+
+        /* ==========================================
+           11. PIE DE PÁGINA (FOOTER)
+           ========================================== */
+        .footer {
+            background-color: var(--dark-bg);
+            color: #94a3b8;
+            padding: 5rem 0 2rem 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr 0.8fr 1.2fr;
+            gap: 4rem;
+            margin-bottom: 4rem;
+        }
+
+        .footer-brand {
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+
+        .footer-logo-title {
+            color: var(--white);
+        }
+
+        .footer-desc {
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        .footer-links-col h4 {
+            color: var(--white);
+            font-size: 1.05rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+
+        .footer-links-col h4::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 0;
+            width: 30px;
+            height: 2px;
+            background-color: var(--primary);
+        }
+
+        .footer-links-list {
+            list-style: none;
+            display: grid;
+            gap: 0.85rem;
+        }
+
+        .footer-link-item {
+            font-size: 0.9rem;
+        }
+
+        .footer-link-item a:hover {
+            color: var(--white);
+            padding-left: 4px;
+        }
+
+        .footer-contact h4 {
+            color: var(--white);
+            font-size: 1.05rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+
+        .footer-contact h4::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 0;
+            width: 30px;
+            height: 2px;
+            background-color: var(--primary);
+        }
+
+        .footer-contact-list {
+            list-style: none;
+            display: grid;
+            gap: 1rem;
+        }
+
+        .footer-contact-item-info {
+            display: flex;
+            gap: 0.75rem;
+            font-size: 0.9rem;
+        }
+
+        .footer-contact-item-info svg {
+            width: 18px;
+            height: 18px;
+            color: var(--primary-accent);
+            flex-shrink: 0;
+        }
+
+        .footer-disclaimer-box {
+            background-color: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: var(--border-radius-sm);
+            padding: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-disclaimer-title {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--white);
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .footer-disclaimer-title svg {
+            width: 16px;
+            height: 16px;
+            color: var(--warning);
+        }
+
+        .footer-disclaimer-text {
+            font-size: 0.8rem;
+            line-height: 1.5;
+        }
+
+        .footer-bottom {
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.8rem;
+        }
+
+        .footer-legal-links {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        /* ==========================================
+           12. RESPONSIVIDAD (MEDIA QUERIES)
+           ========================================== */
+        @media (max-width: 1100px) {
+            .directorio-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 3rem;
+            }
+        }
+
+        @media (max-width: 900px) {
+            .section-title {
+                font-size: 2.15rem;
+            }
+            .hero .container {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 2.5rem;
+            }
+            .hero-content {
+                max-width: 100%;
+                margin: 0 auto;
+            }
+            .hero-badge {
+                justify-content: center;
+            }
+            .hero-title {
+                font-size: 2.75rem;
+            }
+            .hero-buttons {
+                justify-content: center;
+            }
+            .hero-visual {
+                order: -1;
+            }
+            .hero-stats {
+                grid-column: span 1;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1.5rem;
+            }
+            .tab-panel.active {
+                grid-template-columns: 1fr;
+                gap: 2.5rem;
+            }
+            .compliance-card-body {
+                grid-template-columns: 1fr;
+            }
+            .compliance-col-permitido {
+                border-right: none;
+                border-bottom: 1px solid var(--neutral-border);
+            }
+            .cta-booking-section .container {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+            .cta-info-side {
+                max-width: 100%;
+                text-align: center;
+            }
+            .cta-features {
+                text-align: left;
+                max-width: 500px;
+                margin: 0 auto;
+            }
+        }
+
+        @media (max-width: 768px) {
+            /* Menú Mobile Navegación */
+            .mobile-menu-btn {
+                display: flex;
+            }
+            .nav-links {
+                position: fixed;
+                top: 80px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 80px);
+                background-color: var(--white);
+                flex-direction: column;
+                padding: 3rem 2rem;
+                gap: 2rem;
+                transition: var(--transition-smooth);
+                box-shadow: var(--shadow-lg);
+                align-items: flex-start;
+                z-index: 999;
+            }
+            .header.scrolled .nav-links {
+                top: 70px;
+                height: calc(100vh - 70px);
+            }
+            .nav-links.active {
+                left: 0;
+            }
+            .nav-actions {
+                display: none;
+            }
+            .directorio-toolbar {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+            .directorio-grid {
+                grid-template-columns: 1fr;
+            }
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+            .form-col-full {
+                grid-column: span 1;
+            }
+            .booking-card {
+                padding: 2rem 1.5rem;
+            }
+        }
+
+        @media (max-width: 550px) {
+            .hero-title {
+                font-size: 2.25rem;
+            }
+            .hero-stats {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .tab-btn {
+                font-size: 0.95rem;
+                padding: 0.75rem 1rem;
+            }
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 2.5rem;
+            }
+            .footer-bottom {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+            .footer-legal-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+        }
+
+        /* Clase de Soporte Scroll Lock */
+        .scroll-locked {
+            overflow: hidden;
+        }
+
+        /* Menú Hamburguesa Animado */
+        .mobile-menu-btn.active span:nth-child(1) {
+            transform: translateY(9px) rotate(45deg);
+            background-color: var(--primary);
+        }
+        .mobile-menu-btn.active span:nth-child(2) {
+            opacity: 0;
+        }
+        .mobile-menu-btn.active span:nth-child(3) {
+            transform: translateY(-9px) rotate(-45deg);
+            background-color: var(--primary);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ==========================================
+       CABECERA (HEADER) Y NAVEGACIÓN
+       ========================================== -->
+    <header class="header" id="header">
+        <div class="container">
+            <div class="nav-wrapper">
+                <!-- Logotipo -->
+                <a href="#inicio" class="logo">
+                    <div class="logo-icon">
+                        <!-- Icono de escudo de seguridad -->
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="width: 22px; height: 22px;">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                        </svg>
+                    </div>
+                    <div class="logo-text">
+                        <span class="logo-title">EMERGENZA</span>
+                        <span class="logo-tag">Ingeniería</span>
+                    </div>
+                </a>
+
+                <!-- Enlaces de navegación -->
+                <nav>
+                    <ul class="nav-links" id="navLinks">
+                        <li><a href="#inicio" class="nav-link active">Inicio</a></li>
+                        <li><a href="#normativas" class="nav-link">Normativas</a></li>
+                        <li><a href="#cumplimiento" class="nav-link">¿Permitido?</a></li>
+                        <li><a href="#directorio" class="nav-link">Proveedores</a></li>
+                        <li><a href="#contacto" class="nav-link">Contacto</a></li>
+                    </ul>
+                </nav>
+
+                <!-- Botón CTA en cabecera -->
+                <div class="nav-actions">
+                    <button class="btn btn-primary" onclick="openBookingModal('General Header Link')">
+                        Reservar Asesoría
+                    </button>
+                </div>
+
+                <!-- Botón Menú Móvil -->
+                <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Abrir menú de navegación">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        
+        <!-- ==========================================
+           HERO SECTION
+           ========================================== -->
+        <section class="hero" id="inicio">
+            <div class="container">
+                <div class="hero-content">
+                    <div class="hero-badge">
+                        <span></span> Portal Técnico de SST Corporativa
+                    </div>
+                    <h1 class="hero-title">
+                        Liderazgo, Cumplimiento y <span>Seguridad de Clase Mundial</span>
+                    </h1>
+                    <p class="hero-description">
+                        Plataforma de ingeniería especializada en Salud y Seguridad en el Trabajo (SST). Proporcionamos a directivos de seguridad y Project Managers en los sectores de <strong>Minería, Energía e Industria</strong> los protocolos normativos, guías de cumplimiento y herramientas críticas para mitigar riesgos operacionales y asegurar la continuidad del negocio.
+                    </p>
+                    <div class="hero-buttons">
+                        <button class="btn btn-primary" onclick="openBookingModal('Hero Primary CTA')">
+                            Reservar Reunión de Asesoría
+                            <!-- Icono de calendario -->
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                        </button>
+                        <a href="#normativas" class="btn btn-outline-white">
+                            Explorar Normativas
+                            <!-- Icono flecha abajo -->
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="hero-visual">
+                    <div class="tech-shield-wrapper">
+                        <div class="tech-shield-core">
+                            <div class="tech-shield-content">
+                                <!-- Icono casco/ingeniería -->
+                                <svg class="tech-shield-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                                    <circle cx="12" cy="11" r="3"/>
+                                    <path d="M12 14v4"/>
+                                </svg>
+                                <span class="tech-shield-text">SST Norma</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Estadísticas de Confianza -->
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <span class="stat-number">100%</span>
+                        <span class="stat-label">Alineado a Ley N° 29783 e ISO 45001</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">4<span>+</span></span>
+                        <span class="stat-label">Sectores Industriales Cubiertos</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">10<span>K+</span></span>
+                        <span class="stat-label">Horas de Asesoría en Campo</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">0</span>
+                        <span class="stat-label">Incidentes Críticos en Clientes Homologados</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+           SECCIÓN NORMAS SST POR SECTOR (TABS)
+           ========================================== -->
+        <section class="normas-section section-padding" id="normativas">
+            <div class="container">
+                <div class="section-header">
+                    <span class="badge badge-primary">Cumplimiento Técnico</span>
+                    <h2 class="section-title">Protocolos Normativos por Sector</h2>
+                    <p class="section-subtitle">Examine los marcos legales obligatorios, estándares internacionales y protocolos de control de riesgos críticos para cada sector de alta complejidad.</p>
+                </div>
+
+                <!-- Selector de Pestañas -->
+                <div class="tabs-container">
+                    <button class="tab-btn active" data-sector="mineria">Minería</button>
+                    <button class="tab-btn" data-sector="energia">Energía</button>
+                    <button class="tab-btn" data-sector="industria">Industria General</button>
+                </div>
+
+                <!-- Panel 1: Minería -->
+                <div class="tab-panel active" id="tab-mineria">
+                    <div class="sector-info">
+                        <span class="sector-normative-badge">D.S. 024-2016-EM & Modificaciones</span>
+                        <h3 class="sector-title">Salud y Seguridad Ocupacional en Minería</h3>
+                        <p class="sector-desc">
+                            El sector minero exige el máximo nivel de control operativo debido a los entornos hostiles y el uso de maquinaria pesada. La legislación impone estrictas medidas preventivas que involucran el diseño de ingeniería estructural, control del medio ambiente de trabajo y gestión del factor humano.
+                        </p>
+                        
+                        <div class="sector-protocols-list">
+                            <div class="protocol-item">
+                                <!-- Icono de peligro/precaución -->
+                                <svg class="protocol-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                                </svg>
+                                <div class="protocol-details">
+                                    <h4>IPERC Continuo Obligatorio</h4>
+                                    <p>Identificación de Peligros, Evaluación de Riesgos y Medidas de Control al inicio de cada guardia y ante cualquier cambio operacional.</p>
+                                </div>
+                            </div>
+                            <div class="protocol-item">
+                                <!-- Icono de aire/ventilación -->
+                                <svg class="protocol-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m0-12.728l.707.707m11.314 11.314l.707-.707M12 5a7 7 0 100 14 7 7 0 000-14z" />
+                                </svg>
+                                <div class="protocol-details">
+                                    <h4>Monitoreo de Atmósferas Subterráneas</h4>
+                                    <p>Medición y registro sistemático de gases (monóxido de carbono, dióxido de nitrógeno, metano y niveles de oxígeno) y ventilación mecánica.</p>
+                                </div>
+                            </div>
+                            <div class="protocol-item">
+                                <!-- Icono de geotecnia / soporte -->
+                                <svg class="protocol-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+                                </svg>
+                                <div class="protocol-details">
+                                    <h4>Control Geotécnico e Hidrológico</h4>
+                                    <p>Estudios de estabilidad de taludes, sostenimiento sistemático de labores subterráneas mediante pernos de anclaje, mallas y shotcrete.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button class="btn btn-primary" onclick="openBookingModal('Sector Minería Asesoría')">
+                            Reservar asesoría para Minería
+                        </button>
+                    </div>
+
+                    <!-- Autodiagnóstico Lateral -->
+                    <div class="checklist-card">
+                        <div class="checklist-header">
+                            <span class="checklist-tag">Herramienta Directiva</span>
+                            <h4 class="checklist-title">Diagnóstico de Línea Base - Minería</h4>
+                        </div>
+                        <ul class="checklist-items" id="checklist-mineria">
+                            <li>
+                                <label class="checklist-checkbox-item">
+                                    <input type="checkbox" onchange="updateChecklistProgress('mineria')">
+                                    <div class="custom-checkbox">
+                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
+                                            <polyline points="20 6 9 17 4 12"/>
+                                        </svg>
+                                    </div>
+                                    <span>¿Cuenta con registros de inducción de 72 horas para todo el personal?</span>
+                                </label>
+                            </li>
+                            <li>
+                                <label class="checklist-checkbox-item">
+                                    <input type="checkbox" onchange="updateChecklistProgress('mineria')">
+                                    <div class="custom-checkbox">
+                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
+                                            <polyline points="20 6 9 17 4 12"/>
+                                        </svg>
+                                    </div>
+                                    <span>¿Los PETS y estándares de tareas críticas están firmados por Gerencia?</span>
+                                </label>
+                            </li>
+                            <li>
+                                <label class="checklist-checkbox-item">
+                                    <input type="checkbox" onchange="updateChecklistProgress('mineria')">
+                                    <div class="custom-checkbox">
+                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
+                                            <polyline points="20 6 9 17 4 12"/>
+                                        </svg>
+                                    </div>
+                                    <span>¿Tiene implementado un plan preventivo de Fatiga y Somnolencia?</span>
+                                </label>
+                            </li>
+                            <li>
+                                <label class="checklist-checkbox-item">
+                                    <input type="checkbox" onchange="updateChecklistProgress('mineria')">
+                                    <div class="custom-checkbox">
+                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
+                                            <polyline points="20 6 9 17 4 12"/>
+                                        </svg>
+                                    </div>
+                                    <span>¿Se realizan auditorías geotécnicas externas trimestrales?</span>
+                                </label>
+                            </li>
+                        </ul>
+                        <div class="checklist-result" id="result-mineria">
+                            <!-- Icono de advertencia -->
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                            </svg>
+                            <span class="checklist-result-text">Seleccione los elementos implementados para evaluar nivel de cumplimiento.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Panel 2: Energía -->
+                <div class="tab-panel" id="tab-energia">
+                    <div class="sector-info">
+                        <span class="sector-normative-badge">R.M. 111-2013-MEM/DM (RESESATE)</span>
+                        <h3 class="sector-title">Seguridad y Salud en Actividades Eléctricas</h3>
+                        <p class="sector-desc">
+                            Los trabajos en alta tensión y subestaciones eléctricas no dan margen de error. La gestión preventiva se centra en establecer distancias de seguridad técnica, bloqueo efectivo de energía residual y el uso riguroso de equipamiento dieléctrico certificado con certificación de laboratorio.
+                        </p>
+                        
+                        <div class="sector-protocols-list">
+                            <div class="protocol-item">
+                                <svg class="protocol-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                                </svg>
+                                <div class="protocol-details">
+                                    <h4>Las 5 Reglas de Oro de la Electricidad</h4>
+                                    <p>Corte visible, bloqueo y enclavamiento, verificación de ausencia de tensión, puesta a tierra y cortocircuito, y señalización de la zona de trabajo.</p>
+                                </div>
+                            </div>
+                            <div class="protocol-item">
+                                <svg class="protocol-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                                </svg>
+                                <div class="protocol-details">
+                                    <h4>Protocolo LOTO (Lockout/Tagout)</h4>
+                                    <p>Bloqueo físico de fuentes de energía residual (eléctrica, hidráulica, neumática) con candados individuales y tarjetas de etiquetado de peligro.</p>
+                                </div>
+                            </div>
+                            <div class="protocol-item">
+                                <svg class="protocol-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                                </svg>
+                                <div class="protocol-details">
+                                    <h4>Monitoreo de Distancia Mínima de Seguridad (DMS)</h4>
+                                    <p>Cálculo y delimitación estricta del radio de aproximación segura alrededor de líneas energizadas según el nivel de tensión.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button class="btn btn-primary" onclick="openBookingModal('Sector Energía Asesoría')">
+                            Reservar asesoría para Energía
+                        </button>
+                    </div>
+
+                    <!-- Autodiagnóstico Lateral -->
+                    <div class="checklist-card">
+                        <div class="checklist-header">
+                            <span class="checklist-tag">Herramienta Directiva</span>
+                            <h4 class="checklist-title">Diagnóstico de Línea Base - Energía</h4>
+                        </div>
+                        <ul class="checklist-items" id="checklist-energia">
+                            <li>
+                                <label class="checklist-checkbox-item">
+                                    <input type="checkbox" onchange="updateChecklistProgress('energia')">
+                                    <div class="custom-checkbox">
+                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
+                                            <polyline points="20 6 9 17 4 12"/>
+                                        </svg>
+                                    </div>
+                                    <span>¿Los EPP dieléctricos (guantes, calzado, casco) tienen pruebas de ensayo de fuga al día?</span>
+                                </label>
+                            </li>
+                            <li>
+                                <label class="checklist-checkbox-item">
+                                    <input type="checkbox" onchange="updateChecklistProgress('energia')">
+                                    <div class="custom-checkbox">
+                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
+                                            <polyline points="20 6 9 17 4 12"/>
+                                        </svg>
+                                    </div>
+                                    <span>¿Todo el personal cuenta con certificación vigente para Trabajos en Altura y Riesgo Eléctrico?</span>
+                                </label>
+                            </li>
+                            <li>
+                                <label class="checklist-checkbox-item">
+                                    <input type="checkbox" onchange="updateChecklistProgress('energia')">
+                                    <div class="custom-checkbox">
+                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
+                                            <polyline points="20 6 9 17 4 12"/>
+                                        </svg>
+                                    </div>
+                                    <span>¿Existe un inventario centralizado de candados y estaciones de bloqueo LOTO por cuadrilla?</span>
+                                </label>
+                            </li>
+                            <li>
+                                <label class="checklist-checkbox-item">
+                                    <input type="checkbox" onchange="updateChecklistProgress('energia')">
+                                    <div class="custom-checkbox">
+                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
+                                            <polyline points="20 6 9 17 4 12"/>
+                                        </svg>
+                                    </div>
+                                    <span>¿Se audita mensualmente el cumplimiento de las 5 Reglas de Oro en campo?</span>
+                                </label>
+                            </li>
+                        </ul>
+                        <div class="checklist-result" id="result-energia">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                            </svg>
+                            <span class="checklist-result-text">Seleccione los elementos implementados para evaluar nivel de cumplimiento.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Panel 3: Industria -->
+                <div class="tab-panel" id="tab-industria">
+                    <div class="sector-info">
+                        <span class="sector-normative-badge">Ley N° 29783 & R.M. 375-2008-TR</span>
+                        <h3 class="sector-title">SST en Manufactura y Plantas Industriales</h3>
+                        <p class="sector-desc">
+                            En la industria general, el foco preventivo combina la adecuación de la maquinaria con las condiciones ergonómicas y físicas del puesto laboral. La implementación de guardas, la segregación de vías de tránsito peatonal y el monitoreo higiénico periódico son factores clave para evitar multas de entes fiscalizadores.
+                        </p>
+                        
+                        <div class="sector-protocols-list">
+                            <div class="protocol-item">
+                                <svg class="protocol-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+                                    <circle cx="12" cy="12" r="3" />
+                                </svg>
+                                <div class="protocol-details">
+                                    <h4>Guardas e Interbloqueos en Máquinas</h4>
+                                    <p>Aislamiento físico y mecánico de zonas peligrosas y partes móviles en motores, poleas y engranajes, con sensores de parada automática de emergencia.</p>
+                                </div>
+                            </div>
+                            <div class="protocol-item">
+                                <svg class="protocol-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
+                                </svg>
+                                <div class="protocol-details">
+                                    <h4>Gestión de Productos Químicos (SGA)</h4>
+                                    <p>Identificación de recipientes según el Sistema Globalmente Armonizado, hojas de datos de seguridad (SDS) en puntos de uso y kit anti-derrames.</p>
+                                </div>
+                            </div>
+                            <div class="protocol-item">
+                                <svg class="protocol-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                                    <circle cx="12" cy="11" r="3" />
+                                </svg>
+                                <div class="protocol-details">
+                                    <h4>Demarcación y Flujo Vial de Seguridad</h4>
+                                    <p>Diferenciación visual estricta entre vías de tránsito peatonal y áreas de desplazamiento de montacargas / vehículos industriales.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button class="btn btn-primary" onclick="openBookingModal('Sector Industria Asesoría')">
+                            Reservar asesoría para Industria
+                        </button>
+                    </div>
+
+                    <!-- Autodiagnóstico Lateral -->
+                    <div class="checklist-card">
+                        <div class="checklist-header">
+                            <span class="checklist-tag">Herramienta Directiva</span>
+                            <h4 class="checklist-title">Diagnóstico de Línea Base - Industria</h4>
+                        </div>
+                        <ul class="checklist-items" id="checklist-industria">
+                            <li>
+                                <label class="checklist-checkbox-item">
+                                    <input type="checkbox" onchange="updateChecklistProgress('industria')">
+                                    <div class="custom-checkbox">
+                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
+                                            <polyline points="20 6 9 17 4 12"/>
+                                        </svg>
+                                    </div>
+                                    <span>¿Tiene ejecutados los monitoreos físicos, químicos y ergonómicos de este año?</span>
+                                </label>
+                            </li>
+                            <li>
+                                <label class="checklist-checkbox-item">
+                                    <input type="checkbox" onchange="updateChecklistProgress('industria')">
+                                    <div class="custom-checkbox">
+                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
+                                            <polyline points="20 6 9 17 4 12"/>
+                                        </svg>
+                                    </div>
+                                    <span>¿Cuenta con el Libro de Actas del Comité de Seguridad y Salud en el Trabajo legalizado?</span>
+                                </label>
+                            </li>
+                            <li>
+                                <label class="checklist-checkbox-item">
+                                    <input type="checkbox" onchange="updateChecklistProgress('industria')">
+                                    <div class="custom-checkbox">
+                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
+                                            <polyline points="20 6 9 17 4 12"/>
+                                        </svg>
+                                    </div>
+                                    <span>¿Todas las máquinas cortadoras o prensas poseen guardas físicas interconectadas?</span>
+                                </label>
+                            </li>
+                            <li>
+                                <label class="checklist-checkbox-item">
+                                    <input type="checkbox" onchange="updateChecklistProgress('industria')">
+                                    <div class="custom-checkbox">
+                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
+                                            <polyline points="20 6 9 17 4 12"/>
+                                        </svg>
+                                    </div>
+                                    <span>¿El Plan de Respuesta a Emergencias está validado por Defensa Civil?</span>
+                                </label>
+                            </li>
+                        </ul>
+                        <div class="checklist-result" id="result-industria">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                            </svg>
+                            <span class="checklist-result-text">Seleccione los elementos implementados para evaluar nivel de cumplimiento.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+           GUÍA INTERACTIVA DE CUMPLIMIENTO
+           ========================================== -->
+        <section class="compliance-section section-padding" id="cumplimiento">
+            <div class="container">
+                <div class="section-header">
+                    <span class="badge badge-primary">Guía Operativa</span>
+                    <h2 class="section-title">Permitido vs. No Permitido</h2>
+                    <p class="section-subtitle">Consulte rápidamente qué prácticas están en cumplimiento normativo y cuáles representan una falta grave sujeta a sanciones legales.</p>
+                </div>
+
+                <!-- Buscador y Filtros -->
+                <div class="compliance-toolbar">
+                    <div class="search-box">
+                        <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                        </svg>
+                        <input type="text" class="search-input" id="complianceSearch" placeholder="Buscar por tema (ej. Altura, LOTO, EPP)..." onkeyup="filterCompliance()">
+                    </div>
+                    <div class="filter-tags" id="complianceFilters">
+                        <button class="filter-tag active" data-category="todos">Todos</button>
+                        <button class="filter-tag" data-category="epp">EPP</button>
+                        <button class="filter-tag" data-category="altura">Trabajos de Alto Riesgo</button>
+                        <button class="filter-tag" data-category="comite">Gestión y Comité</button>
+                        <button class="filter-tag" data-category="maquinaria">Operaciones</button>
+                    </div>
+                </div>
+
+                <!-- Grid de Tarjetas de Cumplimiento -->
+                <div class="compliance-grid" id="complianceGrid">
+                    
+                    <!-- Tarjeta 1: Altura -->
+                    <div class="compliance-card" data-category="altura" data-keywords="altura arnes linea de vida andamios petar">
+                        <div class="compliance-card-header">
+                            <h3 class="compliance-card-title">Trabajo en Altura (Mayor a 1.80 metros)</h3>
+                            <span class="compliance-card-tag">Riesgo Crítico</span>
+                        </div>
+                        <div class="compliance-card-body">
+                            <!-- Permitido -->
+                            <div class="compliance-col compliance-col-permitido">
+                                <span class="compliance-status-label">
+                                    <!-- Icono check -->
+                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                                        <polyline points="20 6 9 17 4 12"/>
+                                    </svg>
+                                    Práctica Permitida
+                                </span>
+                                <p class="compliance-text">Uso de arnés de cuerpo entero conectado permanentemente a puntos de anclaje certificados con capacidad de carga de 5,000 lbs (22.2 kN) por persona, y líneas de vida con absorbedor de impacto.</p>
+                                <ul class="compliance-list">
+                                    <li class="compliance-list-item">Firmar el <strong>PETAR de altura</strong> y realizar el AST en el lugar de trabajo.</li>
+                                    <li class="compliance-list-item">Inspeccionar el arnés previamente (código de color mensual).</li>
+                                    <li class="compliance-list-item">Uso de andamios certificados armados por personal calificado y etiquetados con tarjeta verde.</li>
+                                </ul>
+                            </div>
+                            <!-- Prohibido -->
+                            <div class="compliance-col compliance-col-prohibido">
+                                <span class="compliance-status-label">
+                                    <!-- Icono advertencia -->
+                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                                        <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+                                    </svg>
+                                    Práctica No Permitida
+                                </span>
+                                <p class="compliance-text">Trabajar a distinto nivel sin protección contra caídas, engancharse a tuberías de proceso, bandejas eléctricas u otras estructuras no diseñadas como puntos de anclaje de seguridad.</p>
+                                <ul class="compliance-list">
+                                    <li class="compliance-list-item">Uso de andamios improvisados o sin tarjeteo de liberación.</li>
+                                    <li class="compliance-list-item">Trabajar con arnés que presente costuras rotas o restos de pintura/químicos.</li>
+                                    <li class="compliance-list-item">Realizar labores en altura bajo condiciones climáticas adversas (lluvia, vientos > 30 km/h).</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="compliance-card-footer">
+                            <span class="legal-reference">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" /></svg>
+                                Norma Técnica G.050 (Construcción) / D.S. 024-2016-EM Art. 134
+                            </span>
+                            <span>Categoría: Trabajos de Alto Riesgo</span>
+                        </div>
+                    </div>
+
+                    <!-- Tarjeta 2: LOTO -->
+                    <div class="compliance-card" data-category="maquinaria" data-keywords="loto bloqueo etiquetado energia residual candados">
+                        <div class="compliance-card-header">
+                            <h3 class="compliance-card-title">Bloqueo y Etiquetado de Energía (LOTO)</h3>
+                            <span class="compliance-card-tag">Riesgo Crítico</span>
+                        </div>
+                        <div class="compliance-card-body">
+                            <!-- Permitido -->
+                            <div class="compliance-col compliance-col-permitido">
+                                <span class="compliance-status-label">
+                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                                        <polyline points="20 6 9 17 4 12"/>
+                                    </svg>
+                                    Práctica Permitida
+                                </span>
+                                <p class="compliance-text">Desenergizar, bloquear con candado personal, etiquetar e identificar el bloqueo, y realizar la prueba de "energía cero" antes de iniciar cualquier mantenimiento mecánico o eléctrico.</p>
+                                <ul class="compliance-list">
+                                    <li class="compliance-list-item">Cada técnico coloca su propio <strong>candado de bloqueo de seguridad</strong> de color asignado.</li>
+                                    <li class="compliance-list-item">La tarjeta LOTO debe contener nombre del técnico, empresa, fecha e intervención.</li>
+                                    <li class="compliance-list-item">Disipar energías acumuladas (resortes comprimidos, presión hidráulica, condensadores).</li>
+                                </ul>
+                            </div>
+                            <!-- Prohibido -->
+                            <div class="compliance-col compliance-col-prohibido">
+                                <span class="compliance-status-label">
+                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                                        <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+                                    </svg>
+                                    Práctica No Permitida
+                                </span>
+                                <p class="compliance-text">Confiar únicamente en los interruptores del software (HMI, SCADA) o botones de parada de emergencia como medio exclusivo de aislamiento para realizar intervenciones físicas.</p>
+                                <ul class="compliance-list">
+                                    <li class="compliance-list-item">Trabajar sin colocar candado alegando que "la tarea dura solo 5 minutos".</li>
+                                    <li class="compliance-list-item">Permitir que el supervisor coloque el candado en representación de todo el equipo de trabajo.</li>
+                                    <li class="compliance-list-item">Retirar candados de terceros sin el protocolo formal y aprobación del comité LOTO.</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="compliance-card-footer">
+                            <span class="legal-reference">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" /></svg>
+                                OSHA 29 CFR 1910.147 (Control de Energía Peligrosa)
+                            </span>
+                            <span>Categoría: Operaciones</span>
+                        </div>
+                    </div>
+
+                    <!-- Tarjeta 3: EPP -->
+                    <div class="compliance-card" data-category="epp" data-keywords="epp casco lentes guantes botas proteccion auditiva respirador">
+                        <div class="compliance-card-header">
+                            <h3 class="compliance-card-title">Equipo de Protección Personal (EPP)</h3>
+                            <span class="compliance-card-tag">Control de Ingeniería</span>
+                        </div>
+                        <div class="compliance-card-body">
+                            <!-- Permitido -->
+                            <div class="compliance-col compliance-col-permitido">
+                                <span class="compliance-status-label">
+                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                                        <polyline points="20 6 9 17 4 12"/>
+                                    </svg>
+                                    Práctica Permitida
+                                </span>
+                                <p class="compliance-text">Suministrar EPP que cuenten con certificación internacional (ANSI, EN, NIOSH) acorde a la matriz de riesgos del puesto específico, asegurando el reemplazo inmediato por desgaste.</p>
+                                <ul class="compliance-list">
+                                    <li class="compliance-list-item">Registrar formalmente la entrega del EPP firmado por el trabajador.</li>
+                                    <li class="compliance-list-item">Capacitar periódicamente sobre el uso correcto, limpieza y criterios de descarte.</li>
+                                    <li class="compliance-list-item">Realizar inspecciones inopinadas del estado operativo del EPP en campo.</li>
+                                </ul>
+                            </div>
+                            <!-- Prohibido -->
+                            <div class="compliance-col compliance-col-prohibido">
+                                <span class="compliance-status-label">
+                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                                        <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+                                    </svg>
+                                    Práctica No Permitida
+                                </span>
+                                <p class="compliance-text">Transferir el costo del EPP al trabajador, utilizar equipos no certificados o de baja calidad para reducir costos operativos, o modificar los EPP (como recortar viseras o alterar arneses de cascos).</p>
+                                <ul class="compliance-list">
+                                    <li class="compliance-list-item">Permitir el uso de lentes de seguridad rayados que afecten la visión del operario.</li>
+                                    <li class="compliance-list-item">Utilizar filtros de respiradores de gases vencidos o saturados.</li>
+                                    <li class="compliance-list-item">Ingresar a zonas de ruido nocivo (> 85 dBA) con protectores auditivos inadecuados.</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="compliance-card-footer">
+                            <span class="legal-reference">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" /></svg>
+                                Ley N° 29783, Art. 60 (Provisión de Equipos de Protección)
+                            </span>
+                            <span>Categoría: EPP</span>
+                        </div>
+                    </div>
+
+                    <!-- Tarjeta 4: Comité de SST -->
+                    <div class="compliance-card" data-category="comite" data-keywords="comite sst elecciones libro de actas paritario actas mensuales">
+                        <div class="compliance-card-header">
+                            <h3 class="compliance-card-title">Comité de Seguridad y Salud en el Trabajo</h3>
+                            <span class="compliance-card-tag">Organización Obligatoria</span>
+                        </div>
+                        <div class="compliance-card-body">
+                            <!-- Permitido -->
+                            <div class="compliance-col compliance-col-permitido">
+                                <span class="compliance-status-label">
+                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                                        <polyline points="20 6 9 17 4 12"/>
+                                    </svg>
+                                    Práctica Permitida
+                                </span>
+                                <p class="compliance-text">Constituir un comité bipartito y paritario (igual número de representantes de la gerencia y de los trabajadores electos libremente) en empresas con 20 o más trabajadores.</p>
+                                <ul class="compliance-list">
+                                    <li class="compliance-list-item">Realizar elecciones del comité de manera democrática mediante voto secreto.</li>
+                                    <li class="compliance-list-item">Llevar un <strong>Libro de Actas del Comité de SST</strong> legalizado notarialmente.</li>
+                                    <li class="compliance-list-item">Reuniones mensuales ordinarias con agenda estructurada y firma de acuerdos.</li>
+                                </ul>
+                            </div>
+                            <!-- Prohibido -->
+                            <div class="compliance-col compliance-col-prohibido">
+                                <span class="compliance-status-label">
+                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                                        <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+                                    </svg>
+                                    Práctica No Permitida
+                                </span>
+                                <p class="compliance-text">Designar a los representantes de los trabajadores a discreción de la jefatura o gerencia (debe ser por sufragio), u omitir las reuniones ordinarias por carga laboral.</p>
+                                <ul class="compliance-list">
+                                    <li class="compliance-list-item">No contar con Libro de Actas legalizado al momento de una fiscalización de SUNAFIL.</li>
+                                    <li class="compliance-list-item">Mantener acuerdos aprobados por el comité inactivos sin asignación de recursos.</li>
+                                    <li class="compliance-list-item">No realizar la capacitación mínima anual obligatoria de 4 cursos para los miembros.</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="compliance-card-footer">
+                            <span class="legal-reference">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" /></svg>
+                                D.S. 005-2012-TR, Art. 29 y Siguientes (Reglamento Ley de SST)
+                            </span>
+                            <span>Categoría: Gestión y Comité</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="text-align: center; margin-top: 3.5rem;">
+                    <p style="color: var(--text-muted); margin-bottom: 1.5rem; font-size: 1.05rem;">¿Tiene dudas técnicas específicas sobre la aplicación de alguna norma en su planta o proyecto?</p>
+                    <button class="btn btn-primary" onclick="openBookingModal('Cumplimiento Section Button')">
+                        Reservar reunión con un Ingeniero de SST
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+           DIRECTORIO / CATÁLOGO DE PROVEEDORES
+           ========================================== -->
+        <section class="directorio-section section-padding" id="directorio">
+            <div class="container">
+                <div class="section-header">
+                    <span class="badge badge-primary">Red de Socios</span>
+                    <h2 class="section-title">Directorio de Proveedores Homologados</h2>
+                    <p class="section-subtitle">Acceda a contactos directos y servicios clave de proveedores calificados para el suministro de equipos, consultoría y capacitación en SST.</p>
+                </div>
+
+                <!-- Buscador y Filtros del Directorio -->
+                <div class="directorio-toolbar">
+                    <div class="directorio-filters" id="providerFilters">
+                        <button class="filter-tag active" data-prov-cat="todos">Todos</button>
+                        <button class="filter-tag" data-prov-cat="epp">EPP & Equipos</button>
+                        <button class="filter-tag" data-prov-cat="consultoria">Consultoría & Auditoría</button>
+                        <button class="filter-tag" data-prov-cat="salud">Salud Ocupacional</button>
+                        <button class="filter-tag" data-prov-cat="capacitacion">Capacitación & Simulación</button>
+                    </div>
+                    <div class="search-box">
+                        <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                        </svg>
+                        <input type="text" class="search-input" id="providerSearch" placeholder="Buscar proveedor por nombre o servicio..." onkeyup="filterProviders()">
+                    </div>
+                </div>
+
+                <!-- Grid de Proveedores -->
+                <div class="directorio-grid" id="providerGrid">
+                    
+                    <!-- Proveedor 1 -->
+                    <div class="provider-card" data-prov-cat="consultoria" data-keywords="sst consultores asociados auditorias mintra implementacion sgsst iso 45001 homologacion">
+                        <div class="provider-header">
+                            <span class="provider-category-badge">Consultoría & Auditoría</span>
+                            <h3 class="provider-name">SST Consultores & Asociados</h3>
+                            <div class="provider-location">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" /><circle cx="12" cy="11" r="3" /></svg>
+                                Lima, Cobertura Nacional
+                            </div>
+                        </div>
+                        <div class="provider-body">
+                            <h4 class="provider-services-title">Servicios Principales</h4>
+                            <ul class="provider-services-list">
+                                <li class="provider-service-item">
+                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3.5"><polyline points="20 6 9 17 4 12"/></svg>
+                                    Implementación de SGSST (ISO 45001)
+                                </li>
+                                <li class="provider-service-item">
+                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3.5"><polyline points="20 6 9 17 4 12"/></svg>
+                                    Auditorías de cumplimiento MINTRA
+                                </li>
+                                <li class="provider-service-item">
+                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3.5"><polyline points="20 6 9 17 4 12"/></svg>
+                                    Preparación para Homologación
+                                </li>
+                            </ul>
+                            <div class="provider-sectors">
+                                <span class="provider-sector-tag">Minería</span>
+                                <span class="provider-sector-tag">Energía</span>
+                                <span class="provider-sector-tag">Industria</span>
+                            </div>
+                        </div>
+                        <div class="provider-footer">
+                            <div class="provider-contact-info">
+                                <div class="provider-contact-item">
+                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
+                                    <a href="mailto:contacto@sstconsultores.com">contacto@sstconsultores.com</a>
+                                </div>
+                                <div class="provider-contact-item">
+                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.94.725l.548 2.2a1 1 0 01-.321.988l-1.305.98a10.582 10.582 0 004.872 4.872l.98-1.305a1 1 0 01.988-.321l2.2.548a1 1 0 01.725.94V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" /></svg>
+                                    <a href="tel:+5116402910">+51 (1) 640-2910</a>
+                                </div>
+                            </div>
+                            <button class="btn btn-secondary" onclick="openQuoteModal('SST Consultores & Asociados')">Solicitar Cotización</button>
+                        </div>
+                    </div>
+
+                    <!-- Proveedor 2 -->
+                    <div class="provider-card" data-prov-cat="epp" data-keywords="safearmor latam equipos de proteccion personal dielectricos anticaidas gases cascos">
+                        <div class="provider-header">
+                            <span class="provider-category-badge">EPP & Equipos</span>
+                            <h3 class="provider-name">SafeArmor Latam</h3>
+                            <div class="provider-location">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" /><circle cx="12" cy="11" r="3" /></svg>
+                                Lima, Envíos a Nivel Nacional
+                            </div>
+                        </div>
+                        <div class="provider-body">
+                            <h4 class="provider-services-title">Suministros</h4>
+                            <ul class="provider-services-list">
+                                <li class="provider-service-item">
+                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3.5"><polyline points="20 6 9 17 4 12"/></svg>
+                                    EPP dieléctrico certificado
+                                </li>
+                                <li class="provider-service-item">
+                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3.5"><polyline points="20 6 9 17 4 12"/></svg>
+                                    Arneses y líneas de vida de alta gama
+                                </li>
+                                <li class="provider-service-item">
+                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3.5"><polyline points="20 6 9 17 4 12"/></svg>
+                                    Detectores portátiles de gases calibrados
+                                </li>
+                            </ul>
+                            <div class="provider-sectors">
+                                <span class="provider-sector-tag">Minería</span>
+                                <span class="provider-sector-tag">Energía</span>
+                                <span class="provider-sector-tag">Industria</span>
+                            </div>
+                        </div>
+                        <div class="provider-footer">
+                            <div class="provider-contact-info">
+                                <div class="provider-contact-item">
+                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
+                                    <a href="mailto:ventas@safearmor.com">ventas@safearmor.com</a>
+                                </div>
+                                <div class="provider-contact-item">
+                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.94.725l.548 2.2a1 1 0 01-.321.988l-1.305.98a10.582 10.582 0 004.872 4.872l.98-1.305a1 1 0 01.988-.321l2.2.548a1 1 0 01.725.94V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" /></svg>
+                                    <a href="tel:+5115023904">+51 (1) 502-3904</a>
+                                </div>
+                            </div>
+                            <button class="btn btn-secondary" onclick="openQuoteModal('SafeArmor Latam')">Solicitar Cotización</button>
+                        </div>
+                    </div>
+
+                    <!-- Proveedor 3 -->
+                    <div class="provider-card" data-prov-cat="salud" data-keywords="medlab ocupacional examenes medicos ingreso periodico vigilancia medica ergonomia">
+                        <div class="provider-header">
+                            <span class="provider-category-badge">Salud Ocupacional</span>
+                            <h3 class="provider-name">MedLab Ocupacional</h3>
+                            <div class="provider-location">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" /><circle cx="12" cy="11" r="3" /></svg>
+                                Lima & Arequipa
+                            </div>
+                        </div>
+                        <div class="provider-body">
+                            <h4 class="provider-services-title">Servicios Médicos</h4>
+                            <ul class="provider-services-list">
+                                <li class="provider-service-item">
+                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3.5"><polyline points="20 6 9 17 4 12"/></svg>
+                                    Exámenes médicos ocupacionales (EMO)
+                                </li>
+                                <li class="provider-service-item">
+                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3.5"><polyline points="20 6 9 17 4 12"/></svg>
+                                    Vigilancia médica de salud en planta
+                                </li>
+                                <li class="provider-service-item">
+                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3.5"><polyline points="20 6 9 17 4 12"/></svg>
+                                    Evaluaciones ergonómicas médicas
+                                </li>
+                            </ul>
+                            <div class="provider-sectors">
+                                <span class="provider-sector-tag">Minería</span>
+                                <span class="provider-sector-tag">Industria</span>
+                                <span class="provider-sector-tag">Construcción</span>
+                            </div>
+                        </div>
+                        <div class="provider-footer">
+                            <div class="provider-contact-info">
+                                <div class="provider-contact-item">
+                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89(5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
+                                    <a href="mailto:citas@medlabocupacional.pe">citas@medlabocupacional.pe</a>
+                                </div>
+                                <div class="provider-contact-item">
+                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.94.725l.548 2.2a1 1 0 01-.321.988l-1.305.98a10.582 10.582 0 004.872 4.872l.98-1.305a1 1 0 01.988-.321l2.2.548a1 1 0 01.725.94V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" /></svg>
+                                    <a href="tel:+5114801283">+51 (1) 480-1283</a>
+                                </div>
+                            </div>
+                            <button class="btn btn-secondary" onclick="openQuoteModal('MedLab Ocupacional')">Solicitar Cotización</button>
+                        </div>
+                    </div>
+
+                    <!-- Proveedor 4 -->
+                    <div class="provider-card" data-prov-cat="capacitacion" data-keywords="v-safety virtual training realidad virtual vr simuladores capacitacion certificada trabajos alto riesgo">
+                        <div class="provider-header">
+                            <span class="provider-category-badge">Capacitación & Simulación</span>
+                            <h3 class="provider-name">V-Safety Virtual Training</h3>
+                            <div class="provider-location">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" /><circle cx="12" cy="11" r="3" /></svg>
+                                Lima & Plataforma Virtual
+                            </div>
+                        </div>
+                        <div class="provider-body">
+                            <h4 class="provider-services-title">Alcance Técnico</h4>
+                            <ul class="provider-services-list">
+                                <li class="provider-service-item">
+                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3.5"><polyline points="20 6 9 17 4 12"/></svg>
+                                    Capacitación VR en trabajos en caliente
+                                </li>
+                                <li class="provider-service-item">
+                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3.5"><polyline points="20 6 9 17 4 12"/></svg>
+                                    Simulación inmersiva de espacios confinados
+                                </li>
+                                <li class="provider-service-item">
+                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3.5"><polyline points="20 6 9 17 4 12"/></svg>
+                                    Emisión de certificados homologados
+                                </li>
+                            </ul>
+                            <div class="provider-sectors">
+                                <span class="provider-sector-tag">Minería</span>
+                                <span class="provider-sector-tag">Energía</span>
+                                <span class="provider-sector-tag">Construcción</span>
+                            </div>
+                        </div>
+                        <div class="provider-footer">
+                            <div class="provider-contact-info">
+                                <div class="provider-contact-item">
+                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
+                                    <a href="mailto:info@vsafety.pe">info@vsafety.pe</a>
+                                </div>
+                                <div class="provider-contact-item">
+                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.94.725l.548 2.2a1 1 0 01-.321.988l-1.305.98a10.582 10.582 0 004.872 4.872l.98-1.305a1 1 0 01.988-.321l2.2.548a1 1 0 01.725.94V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" /></svg>
+                                    <a href="tel:+51987654321">+51 987 654 321</a>
+                                </div>
+                            </div>
+                            <button class="btn btn-secondary" onclick="openQuoteModal('V-Safety Virtual Training')">Solicitar Cotización</button>
+                        </div>
+                    </div>
+
+                    <!-- Proveedor 5 -->
+                    <div class="provider-card" data-prov-cat="consultoria" data-keywords="ingenieria del fuego seguridad sistemas contra incendios nfpa certificaciones">
+                        <div class="provider-header">
+                            <span class="provider-category-badge">Consultoría & Auditoría</span>
+                            <h3 class="provider-name">Ingeniería del Fuego & Seguridad</h3>
+                            <div class="provider-location">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" /><circle cx="12" cy="11" r="3" /></svg>
+                                Lima, Cobertura Nacional
+                            </div>
+                        </div>
+                        <div class="provider-body">
+                            <h4 class="provider-services-title">Ingeniería de Incendios</h4>
+                            <ul class="provider-services-list">
+                                <li class="provider-service-item">
+                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3.5"><polyline points="20 6 9 17 4 12"/></svg>
+                                    Diseño e instalación de redes contra incendio
+                                </li>
+                                <li class="provider-service-item">
+                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3.5"><polyline points="20 6 9 17 4 12"/></svg>
+                                    Auditorías de riesgo bajo estándares NFPA
+                                </li>
+                                <li class="provider-service-item">
+                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3.5"><polyline points="20 6 9 17 4 12"/></svg>
+                                    Certificación de operatividad del sistema
+                                </li>
+                            </ul>
+                            <div class="provider-sectors">
+                                <span class="provider-sector-tag">Industria</span>
+                                <span class="provider-sector-tag">Energía</span>
+                                <span class="provider-sector-tag">Almacenes</span>
+                            </div>
+                        </div>
+                        <div class="provider-footer">
+                            <div class="provider-contact-info">
+                                <div class="provider-contact-item">
+                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
+                                    <a href="mailto:ingenieria@ifs-latam.com">ingenieria@ifs-latam.com</a>
+                                </div>
+                                <div class="provider-contact-item">
+                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.94.725l.548 2.2a1 1 0 01-.321.988l-1.305.98a10.582 10.582 0 004.872 4.872l.98-1.305a1 1 0 01.988-.321l2.2.548a1 1 0 01.725.94V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" /></svg>
+                                    <a href="tel:+5113108800">+51 (1) 310-8800</a>
+                                </div>
+                            </div>
+                            <button class="btn btn-secondary" onclick="openQuoteModal('Ingeniería del Fuego & Seguridad')">Solicitar Cotización</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+           FORMULARIO PRINCIPAL DE RESERVA (CTA)
+           ========================================== -->
+        <section class="cta-booking-section section-padding" id="contacto">
+            <div class="container">
+                <!-- Información Lateral -->
+                <div class="cta-info-side">
+                    <span class="badge cta-info-badge">Asesoría de Ingeniería Premium</span>
+                    <h2 class="cta-title">Garantice el Cumplimiento Legal y Cero Accidentes</h2>
+                    <p class="cta-description">
+                        Nuestros ingenieros especialistas senior le ayudarán a identificar brechas de cumplimiento, estructurar su Plan Anual de SST y prepararse con éxito para fiscalizaciones.
+                    </p>
+                    
+                    <ul class="cta-features">
+                        <li class="cta-feature-item">
+                            <div class="cta-feature-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                            </div>
+                            <div class="cta-feature-text">
+                                <h5>Evaluación preliminar de brechas</h5>
+                                <p>Sesión de 30 minutos sin costo enfocado en su sector operacional.</p>
+                            </div>
+                        </li>
+                        <li class="cta-feature-item">
+                            <div class="cta-feature-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                            </div>
+                            <div class="cta-feature-text">
+                                <h5>Especialistas colegiados y habilitados</h5>
+                                <p>Todos nuestros consultores cuentan con más de 10 años en campo minero o energético.</p>
+                            </div>
+                        </li>
+                        <li class="cta-feature-item">
+                            <div class="cta-feature-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                            </div>
+                            <div class="cta-feature-text">
+                                <h5>Garantía de aprobación de auditoría</h5>
+                                <p>Metodología blindada contra penalidades y multas normativas.</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Tarjeta con Formulario -->
+                <div class="booking-card">
+                    <h3 class="booking-card-title">Agendar Reunión Técnica</h3>
+                    <p class="booking-card-subtitle">Complete el formulario y coordinaremos la fecha de la sesión.</p>
+
+                    <!-- Estados de Carga y Éxito -->
+                    <div class="form-loading-state" id="embed-loading">
+                        <div class="spinner"></div>
+                        <p class="loading-text">Procesando solicitud técnica...</p>
+                    </div>
+
+                    <div class="form-success-state" id="embed-success">
+                        <div class="success-icon-wrapper">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
+                                <polyline points="20 6 9 17 4 12"/>
+                            </svg>
+                        </div>
+                        <h4 class="success-title">Reunión Pre-Agendada</h4>
+                        <p class="success-msg">Hemos recibido su requerimiento técnico corporativo. Un Project Manager especialista se comunicará con usted en un lapso menor a 2 horas laborables para validar los accesos y confirmar la agenda.</p>
+                        
+                        <div class="success-meeting-box">
+                            <h5 class="success-meeting-title">Detalles del Registro</h5>
+                            <p class="success-meeting-detail">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" /></svg>
+                                <strong>Registrado:</strong> <span id="reg-name"></span> (<span id="reg-role"></span>)
+                            </p>
+                            <p class="success-meeting-detail">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" /></svg>
+                                <strong>Empresa / Sector:</strong> <span id="reg-company"></span> | <span id="reg-sector"></span>
+                            </p>
+                            <p class="success-meeting-detail">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
+                                <strong>Fecha Tentativa:</strong> <span id="reg-date"></span>
+                            </p>
+                        </div>
+
+                        <button class="btn btn-secondary" onclick="resetEmbeddedForm()">Registrar otra solicitud</button>
+                    </div>
+
+                    <!-- Formulario Real -->
+                    <form id="embedBookingForm" onsubmit="submitEmbeddedForm(event)">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="emb-name" class="form-label">Nombre Completo *</label>
+                                <input type="text" id="emb-name" class="form-input" required placeholder="Ingresar nombres">
+                            </div>
+                            <div class="form-group">
+                                <label for="emb-company" class="form-label">Empresa Corporativa *</label>
+                                <input type="text" id="emb-company" class="form-input" required placeholder="Razón Social">
+                            </div>
+                            <div class="form-group">
+                                <label for="emb-role" class="form-label">Cargo Directivo *</label>
+                                <select id="emb-role" class="form-select" required>
+                                    <option value="" disabled selected>Seleccione cargo</option>
+                                    <option value="Project Manager">Project Manager</option>
+                                    <option value="Director de Seguridad">Director de Seguridad / SST</option>
+                                    <option value="Gerente de Operaciones">Gerente de Operaciones</option>
+                                    <option value="Supervisor de Seguridad">Supervisor SST</option>
+                                    <option value="Gerente General / CEO">Gerente General / CEO</option>
+                                    <option value="Otro">Otro cargo técnico</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="emb-sector" class="form-label">Sector Operativo *</label>
+                                <select id="emb-sector" class="form-select" required>
+                                    <option value="" disabled selected>Seleccione sector</option>
+                                    <option value="Minería">Minería (Tajo abierto / Subterránea)</option>
+                                    <option value="Energía">Energía y Subestaciones</option>
+                                    <option value="Industria General">Industria y Manufactura</option>
+                                    <option value="Construcción">Construcción Civil</option>
+                                    <option value="Otro">Otro sector afín</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="emb-email" class="form-label">Correo Corporativo *</label>
+                                <input type="email" id="emb-email" class="form-input" required placeholder="correo@empresa.com">
+                            </div>
+                            <div class="form-group">
+                                <label for="emb-phone" class="form-label">Teléfono de Contacto *</label>
+                                <input type="tel" id="emb-phone" class="form-input" required placeholder="+51 999 999 999">
+                            </div>
+                            <div class="form-group form-col-full">
+                                <label for="emb-date" class="form-label">Fecha Preferente de Sesión *</label>
+                                <input type="datetime-local" id="emb-date" class="form-input" required>
+                            </div>
+                            <div class="form-group form-col-full">
+                                <label for="emb-details" class="form-label">Describa brevemente su requerimiento técnico / Consulta de SST</label>
+                                <textarea id="emb-details" class="form-textarea" placeholder="Ej. Requerimos auditar la línea base del SGSST para la homologación con cliente del sector minero..."></textarea>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary form-submit-btn">
+                            Reservar reunión para mayor asesoría personalizada
+                        </button>
+                        <p class="form-privacy-note">
+                            * Campos obligatorios. La información suministrada está protegida bajo estricta reserva profesional y confidencialidad comercial.
+                        </p>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==========================================
+       PIE DE PÁGINA (FOOTER)
+       ========================================== -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <!-- Columna Marca -->
+                <div class="footer-brand">
+                    <a href="#inicio" class="logo">
+                        <div class="logo-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="width: 22px; height: 22px; color: var(--white);">
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                            </svg>
+                        </div>
+                        <div class="logo-text">
+                            <span class="logo-title" style="color: var(--white);">EMERGENZA</span>
+                            <span class="logo-tag" style="color: #ff8a8a;">Ingeniería</span>
+                        </div>
+                    </a>
+                    <p class="footer-desc">
+                        Plataforma corporativa especializada en el asesoramiento normativo e ingeniería de control para la prevención de riesgos y protección de la salud laboral.
+                    </p>
+                </div>
+
+                <!-- Columna Secciones -->
+                <div class="footer-links-col">
+                    <h4>Navegación</h4>
+                    <ul class="footer-links-list">
+                        <li class="footer-link-item"><a href="#inicio">Inicio</a></li>
+                        <li class="footer-link-item"><a href="#normativas">Protocolos por Sector</a></li>
+                        <li class="footer-link-item"><a href="#cumplimiento">Guía Permitido / Prohibido</a></li>
+                        <li class="footer-link-item"><a href="#directorio">Directorio de Proveedores</a></li>
+                        <li class="footer-link-item"><a href="#contacto">Contacto & Asesoría</a></li>
+                    </ul>
+                </div>
+
+                <!-- Columna Sectores -->
+                <div class="footer-links-col">
+                    <h4>Áreas de Enfoque</h4>
+                    <ul class="footer-links-list">
+                        <li class="footer-link-item"><a href="#normativas">SST en Minería</a></li>
+                        <li class="footer-link-item"><a href="#normativas">SST en Sector Eléctrico</a></li>
+                        <li class="footer-link-item"><a href="#normativas">SST en Plantas Industriales</a></li>
+                        <li class="footer-link-item"><a href="#cumplimiento">Permisos Escritos (PETAR)</a></li>
+                        <li class="footer-link-item"><a href="#cumplimiento">Sistemas de Gestión ISO 45001</a></li>
+                    </ul>
+                </div>
+
+                <!-- Columna Contacto -->
+                <div class="footer-contact">
+                    <h4>Sede Principal</h4>
+                    <ul class="footer-contact-list">
+                        <li class="footer-contact-item-info">
+                            <!-- Icono oficina -->
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" /></svg>
+                            <span>Av. Víctor Andrés Belaúnde 147, San Isidro, Lima - Perú</span>
+                        </li>
+                        <li class="footer-contact-item-info">
+                            <!-- Icono teléfono -->
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.94.725l.548 2.2a1 1 0 01-.321.988l-1.305.98a10.582 10.582 0 004.872 4.872l.98-1.305a1 1 0 01.988-.321l2.2.548a1 1 0 01.725.94V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" /></svg>
+                            <span>+51 (1) 712-4000 (Central Corporativa)</span>
+                        </li>
+                        <li class="footer-contact-item-info">
+                            <!-- Icono mail -->
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
+                            <span>ingenieria@emergenza.com.pe</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Disclaimer Legal Importante -->
+            <div class="footer-disclaimer-box">
+                <h5 class="footer-disclaimer-title">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" /></svg>
+                    Descargo de Responsabilidad Normativa
+                </h5>
+                <p class="footer-disclaimer-text">
+                    La información y recomendaciones contenidas en este portal web tienen carácter informativo, técnico y de divulgación normativa en materia de Salud y Seguridad en el Trabajo (SST). Si bien realizamos esfuerzos por mantener actualizados los marcos normativos nacionales e internacionales, el contenido de esta web no reemplaza el diagnóstico de línea base formal, la auditoría oficial ni la consultoría personalizada en campo requerida para certificar el cumplimiento ante los organismos fiscalizadores (como SUNAFIL u OSINERGMIN). Emergenza Ingeniería declina toda responsabilidad por decisiones operativas implementadas sin la debida supervisión de un ingeniero de seguridad colegiado y habilitado.
+                </p>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 Emergenza Ingeniería. Todos los derechos reservados. San Isidro, Lima.</p>
+                <div class="footer-legal-links">
+                    <a href="#">Política de Privacidad</a>
+                    <a href="#">Términos del Servicio Técnico</a>
+                    <a href="#">Libro de Reclamaciones</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==========================================
+       MODAL DE AGENDAMIENTO & RESERVA DE ASESORÍA (FLOTANTE/CTA)
+       ========================================== -->
+    <div class="modal-overlay" id="bookingModal">
+        <div class="modal-container">
+            <div class="modal-header">
+                <h3 class="modal-title">Agendar Asesoría Personalizada</h3>
+                <p class="modal-subtitle" id="modalOriginSubtitle">Sesión Técnica de Diagnóstico SST - 30 Minutos sin costo</p>
+                <button class="modal-close-btn" onclick="closeBookingModal()" aria-label="Cerrar modal">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                        <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+                    </svg>
+                </button>
+            </div>
+            
+            <div class="modal-body">
+                <!-- Estados de Carga y Éxito del Modal -->
+                <div class="form-loading-state" id="modal-loading">
+                    <div class="spinner"></div>
+                    <p class="loading-text">Conectando con un especialista técnico...</p>
+                </div>
+
+                <div class="form-success-state" id="modal-success">
+                    <div class="success-icon-wrapper">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
+                            <polyline points="20 6 9 17 4 12"/>
+                        </svg>
+                    </div>
+                    <h4 class="success-title">Reunión Reservada con Éxito</h4>
+                    <p class="success-msg">Hemos agendado correctamente su solicitud para la reunión técnica de asesoría personalizada. Se ha enviado un correo con el enlace de Zoom/Teams al correo corporativo ingresado.</p>
+                    
+                    <div class="success-meeting-box">
+                        <h5 class="success-meeting-title">Resumen de Cita</h5>
+                        <p class="success-meeting-detail">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" /></svg>
+                            <strong>Directivo:</strong> <span id="m-reg-name"></span> (<span id="m-reg-role"></span>)
+                        </p>
+                        <p class="success-meeting-detail">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" /></svg>
+                            <strong>Empresa:</strong> <span id="m-reg-company"></span> | Sector <span id="m-reg-sector"></span>
+                        </p>
+                        <p class="success-meeting-detail">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
+                            <strong>Fecha de Sesión:</strong> <span id="m-reg-date"></span>
+                        </p>
+                    </div>
+
+                    <button class="btn btn-primary" onclick="closeBookingModal()">Entendido</button>
+                </div>
+
+                <!-- Formulario Modal -->
+                <form id="modalBookingForm" onsubmit="submitModalForm(event)">
+                    <!-- Identificador de origen de conversión invisible -->
+                    <input type="hidden" id="modal-conversion-source" value="General">
+                    
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="mod-name" class="form-label">Nombre Completo *</label>
+                            <input type="text" id="mod-name" class="form-input" required placeholder="Ej. Ing. Carlos Mendoza">
+                        </div>
+                        <div class="form-group">
+                            <label for="mod-company" class="form-label">Empresa Corporativa *</label>
+                            <input type="text" id="mod-company" class="form-input" required placeholder="Ej. Minera Aurífera S.A.C.">
+                        </div>
+                        <div class="form-group">
+                            <label for="mod-role" class="form-label">Cargo *</label>
+                            <select id="mod-role" class="form-select" required>
+                                <option value="" disabled selected>Seleccione cargo</option>
+                                <option value="Project Manager">Project Manager</option>
+                                <option value="Director de Seguridad">Director / Gerente de Seguridad y SST</option>
+                                <option value="Gerente de Operaciones">Gerente de Operaciones</option>
+                                <option value="Supervisor de Seguridad">Supervisor SST</option>
+                                <option value="Gerente General / CEO">Gerente General / CEO</option>
+                                <option value="Otro">Otro cargo técnico</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="mod-sector" class="form-label">Sector *</label>
+                            <select id="mod-sector" class="form-select" required>
+                                <option value="" disabled selected>Seleccione sector</option>
+                                <option value="Minería">Minería (Tajo abierto / Subterránea)</option>
+                                <option value="Energía">Energía y Subestaciones</option>
+                                <option value="Industria General">Industria y Manufactura</option>
+                                <option value="Construcción">Construcción Civil</option>
+                                <option value="Otro">Otro sector de alto riesgo</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="mod-email" class="form-label">Correo Corporativo *</label>
+                            <input type="email" id="mod-email" class="form-input" required placeholder="c.mendoza@empresa.com">
+                        </div>
+                        <div class="form-group">
+                            <label for="mod-phone" class="form-label">Teléfono Corporativo *</label>
+                            <input type="tel" id="mod-phone" class="form-input" required placeholder="+51 987 654 321">
+                        </div>
+                        <div class="form-group form-col-full">
+                            <label for="mod-date" class="form-label">Fecha y Hora Tentativa *</label>
+                            <input type="datetime-local" id="mod-date" class="form-input" required>
+                        </div>
+                        <div class="form-group form-col-full">
+                            <label for="mod-details" class="form-label">Detalles del Requerimiento</label>
+                            <textarea id="mod-details" class="form-textarea" placeholder="Describa brevemente el foco de la asesoría (ej. Auditoría interna, diseño de matrices IPERC, homologación, planes de emergencia)..."></textarea>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary form-submit-btn">
+                        Reservar reunión para mayor asesoría personalizada
+                    </button>
+                    <p class="form-privacy-note">
+                        * Al hacer clic acepta compartir sus datos exclusivamente para la coordinación de la sesión técnica.
+                    </p>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================
+       MODAL DE COTIZACIÓN DIRECTA (PROVEEDORES)
+       ========================================== -->
+    <div class="modal-overlay" id="quoteModal">
+        <div class="modal-container">
+            <div class="modal-header">
+                <h3 class="modal-title">Solicitar Cotización Técnica</h3>
+                <p class="modal-subtitle">Contacto directo con el proveedor a través de Emergenza Ingeniería</p>
+                <button class="modal-close-btn" onclick="closeQuoteModal()" aria-label="Cerrar modal">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                        <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+                    </svg>
+                </button>
+            </div>
+            
+            <div class="modal-body">
+                <!-- Estados de Carga y Éxito del Modal de Cotización -->
+                <div class="form-loading-state" id="quote-loading">
+                    <div class="spinner"></div>
+                    <p class="loading-text">Enviando requerimiento de cotización al proveedor...</p>
+                </div>
+
+                <div class="form-success-state" id="quote-success">
+                    <div class="success-icon-wrapper">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
+                            <polyline points="20 6 9 17 4 12"/>
+                        </svg>
+                    </div>
+                    <h4 class="success-title">Cotización Solicitada</h4>
+                    <p class="success-msg">La solicitud de cotización ha sido remitida directamente al área de ventas corporativas del proveedor seleccionado. Se le ha copiado un registro de su requerimiento a su casilla de correo corporativo.</p>
+                    
+                    <div class="success-meeting-box">
+                        <h5 class="success-meeting-title">Destinatario y Requerimiento</h5>
+                        <p class="success-meeting-detail">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" /></svg>
+                            <strong>Proveedor:</strong> <span id="quote-reg-provider"></span>
+                        </p>
+                        <p class="success-meeting-detail">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" /></svg>
+                            <strong>Solicitante:</strong> <span id="quote-reg-name"></span> (<span id="quote-reg-email"></span>)
+                        </p>
+                    </div>
+
+                    <button class="btn btn-primary" onclick="closeQuoteModal()">Cerrar Ventana</button>
+                </div>
+
+                <!-- Formulario de Cotización -->
+                <form id="providerQuoteForm" onsubmit="submitQuoteForm(event)">
+                    <!-- Nombre del proveedor inyectado por JS -->
+                    <input type="hidden" id="quote-provider-target">
+
+                    <div style="background-color: var(--neutral-light); padding: 1rem 1.5rem; border-radius: var(--border-radius-sm); border: 1px solid var(--neutral-border); margin-bottom: 1.5rem;">
+                        <span style="font-size: 0.8rem; font-weight: 700; text-transform: uppercase; color: var(--text-muted); display: block;">Proveedor Destinatario:</span>
+                        <span id="quote-provider-label" style="font-size: 1.2rem; font-weight: 700; color: var(--primary);"></span>
+                    </div>
+
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="q-name" class="form-label">Nombre del Solicitante *</label>
+                            <input type="text" id="q-name" class="form-input" required placeholder="Ej. Carlos Mendoza">
+                        </div>
+                        <div class="form-group">
+                            <label for="q-company" class="form-label">Empresa *</label>
+                            <input type="text" id="q-company" class="form-input" required placeholder="Razón Social">
+                        </div>
+                        <div class="form-group">
+                            <label for="q-email" class="form-label">Correo Corporativo *</label>
+                            <input type="email" id="q-email" class="form-input" required placeholder="c.mendoza@empresa.com">
+                        </div>
+                        <div class="form-group">
+                            <label for="q-phone" class="form-label">Teléfono de Contacto *</label>
+                            <input type="tel" id="q-phone" class="form-input" required placeholder="+51 987 654 321">
+                        </div>
+                        <div class="form-group form-col-full">
+                            <label for="q-details" class="form-label">Detalle de Equipos o Servicios Requeridos *</label>
+                            <textarea id="q-details" class="form-textarea" required placeholder="Especifique cantidades, alcances y plazos de entrega requeridos..."></textarea>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary form-submit-btn">
+                        Enviar Solicitud de Cotización Corporativa
+                    </button>
+                    <p class="form-privacy-note">
+                        * Sus datos serán compartidos estrictamente con el proveedor seleccionado para atender la cotización.
+                    </p>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================
+       LÓGICA JAVASCRIPT (INTERACTIVIDAD)
+       ========================================== -->
+    <script>
+        /* ==========================================
+           1. INICIALIZACIÓN Y CABECERA SCRIPTS
+           ========================================== */
+        document.addEventListener('DOMContentLoaded', () => {
+            // Efecto scroll en el Header
+            const header = document.getElementById('header');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    header.classList.add('scrolled');
+                } else {
+                    header.classList.remove('scrolled');
+                }
+                
+                // Actualizar enlace activo en navegación según scroll
+                updateActiveNavLink();
+            });
+
+            // Menú Móvil Hamburguesa
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const navLinks = document.getElementById('navLinks');
+            
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenuBtn.classList.toggle('active');
+                navLinks.classList.toggle('active');
+                document.body.classList.toggle('scroll-locked');
+            });
+
+            // Cerrar menú al hacer clic en un enlace de navegación
+            const navLinksList = document.querySelectorAll('.nav-link');
+            navLinksList.forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenuBtn.classList.remove('active');
+                    navLinks.classList.remove('active');
+                    document.body.classList.remove('scroll-locked');
+                });
+            });
+
+            // Configurar fecha mínima de agendamiento como hoy
+            const now = new Date();
+            now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
+            const dateTimeString = now.toISOString().slice(0, 16);
+            document.getElementById('emb-date').min = dateTimeString;
+            document.getElementById('mod-date').min = dateTimeString;
+
+            // Inicializar las pestañas (Tabs)
+            initTabSystem();
+            
+            // Inicializar filtros de cumplimiento
+            initComplianceFilters();
+
+            // Inicializar filtros de proveedores
+            initProviderFilters();
+        });
+
+        // Actualizar el enlace activo en base a la sección visible
+        function updateActiveNavLink() {
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('.nav-link');
+            let currentSectionId = 'inicio';
+
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 120; // Compensar altura del header sticky
+                const sectionHeight = section.offsetHeight;
+                if (window.scrollY >= sectionTop && window.scrollY < sectionTop + sectionHeight) {
+                    currentSectionId = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${currentSectionId}`) {
+                    link.classList.add('active');
+                }
+            });
+        }
+
+        /* ==========================================
+           2. SISTEMA DE PESTAÑAS (TABS NORMAS)
+           ========================================== */
+        function initTabSystem() {
+            const tabBtns = document.querySelectorAll('.tab-btn');
+            
+            tabBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    // Remover activo de otros botones
+                    tabBtns.forEach(b => b.classList.remove('active'));
+                    // Agregar activo al seleccionado
+                    btn.classList.add('active');
+
+                    // Cambiar visibilidad de paneles
+                    const targetSector = btn.getAttribute('data-sector');
+                    const tabPanels = document.querySelectorAll('.tab-panel');
+                    
+                    tabPanels.forEach(panel => {
+                        panel.classList.remove('active');
+                        // Usar retardo pequeño para animar transición
+                        setTimeout(() => {
+                            panel.style.display = 'none';
+                        }, 50);
+                    });
+
+                    const targetPanel = document.getElementById(`tab-${targetSector}`);
+                    setTimeout(() => {
+                        targetPanel.style.display = 'grid';
+                        // Pequeño retardo para activar transición CSS de opacidad
+                        setTimeout(() => {
+                            targetPanel.classList.add('active');
+                        }, 50);
+                    }, 100);
+                });
+            });
+        }
+
+        // Lógica de Autodiagnóstico por Sector (Checklists)
+        function updateChecklistProgress(sector) {
+            const checklist = document.getElementById(`checklist-${sector}`);
+            const checkboxes = checklist.querySelectorAll('input[type="checkbox"]');
+            const checkedCount = checklist.querySelectorAll('input[type="checkbox"]:checked').length;
+            const totalCount = checkboxes.length;
+            const resultBox = document.getElementById(`result-${sector}`);
+            
+            const percent = Math.round((checkedCount / totalCount) * 100);
+
+            if (checkedCount === 0) {
+                resultBox.style.borderLeftColor = 'var(--warning)';
+                resultBox.style.backgroundColor = 'var(--white)';
+                resultBox.innerHTML = `
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" style="width: 20px; height: 20px; color: var(--warning);">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                    </svg>
+                    <span>Seleccione los elementos implementados para evaluar nivel de cumplimiento.</span>
+                `;
+            } else if (checkedCount === totalCount) {
+                resultBox.style.borderLeftColor = 'var(--success)';
+                resultBox.style.backgroundColor = 'var(--success-light)';
+                resultBox.innerHTML = `
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" style="width: 20px; height: 20px; color: var(--success);">
+                        <polyline points="20 6 9 17 4 12"/>
+                    </svg>
+                    <span style="color: var(--success); font-weight: 600;">Cumplimiento al 100% de línea base básica. Agende una reunión para auditar brechas complejas.</span>
+                `;
+            } else {
+                resultBox.style.borderLeftColor = 'var(--warning)';
+                resultBox.style.backgroundColor = 'var(--warning-light)';
+                resultBox.innerHTML = `
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" style="width: 20px; height: 20px; color: var(--warning);">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                    </svg>
+                    <span style="color: var(--warning); font-weight: 600;">Progreso de Cumplimiento: ${percent}% (${checkedCount} de ${totalCount} requisitos básicos implementados).</span>
+                `;
+            }
+        }
+
+        /* ==========================================
+           3. FILTROS Y BÚSQUEDA DE GUÍA CUMPLIMIENTO
+           ========================================== */
+        let activeComplianceCategory = 'todos';
+
+        function initComplianceFilters() {
+            const filterTags = document.querySelectorAll('#complianceFilters .filter-tag');
+            
+            filterTags.forEach(tag => {
+                tag.addEventListener('click', () => {
+                    filterTags.forEach(t => t.classList.remove('active'));
+                    tag.classList.add('active');
+                    
+                    activeComplianceCategory = tag.getAttribute('data-category');
+                    filterCompliance();
+                });
+            });
+        }
+
+        function filterCompliance() {
+            const searchQuery = document.getElementById('complianceSearch').value.toLowerCase().trim();
+            const cards = document.querySelectorAll('#complianceGrid .compliance-card');
+
+            cards.forEach(card => {
+                const cardCategory = card.getAttribute('data-category');
+                const cardKeywords = card.getAttribute('data-keywords');
+                
+                const matchesCategory = (activeComplianceCategory === 'todos' || cardCategory === activeComplianceCategory);
+                const matchesSearch = (!searchQuery || cardKeywords.includes(searchQuery) || card.innerText.toLowerCase().includes(searchQuery));
+
+                if (matchesCategory && matchesSearch) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        /* ==========================================
+           4. FILTROS Y BÚSQUEDA DEL DIRECTORIO
+           ========================================== */
+        let activeProviderCategory = 'todos';
+
+        function initProviderFilters() {
+            const filterTags = document.querySelectorAll('#providerFilters .filter-tag');
+            
+            filterTags.forEach(tag => {
+                tag.addEventListener('click', () => {
+                    filterTags.forEach(t => t.classList.remove('active'));
+                    tag.classList.add('active');
+                    
+                    activeProviderCategory = tag.getAttribute('data-prov-cat');
+                    filterProviders();
+                });
+            });
+        }
+
+        function filterProviders() {
+            const searchQuery = document.getElementById('providerSearch').value.toLowerCase().trim();
+            const cards = document.querySelectorAll('#providerGrid .provider-card');
+
+            cards.forEach(card => {
+                const cardCategory = card.getAttribute('data-prov-cat');
+                const cardKeywords = card.getAttribute('data-keywords');
+
+                const matchesCategory = (activeProviderCategory === 'todos' || cardCategory === activeProviderCategory);
+                const matchesSearch = (!searchQuery || cardKeywords.includes(searchQuery) || card.innerText.toLowerCase().includes(searchQuery));
+
+                if (matchesCategory && matchesSearch) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        /* ==========================================
+           5. INTERSECCIÓN Y LÓGICA DE FORMULARIOS
+           ========================================== */
+
+        // Resetear formulario embebido de contacto
+        function resetEmbeddedForm() {
+            document.getElementById('embedBookingForm').reset();
+            document.getElementById('embed-success').style.display = 'none';
+            document.getElementById('embedBookingForm').style.display = 'block';
+        }
+
+        // Envío de Formulario Embebido
+        function submitEmbeddedForm(event) {
+            event.preventDefault();
+            
+            const form = document.getElementById('embedBookingForm');
+            const loading = document.getElementById('embed-loading');
+            const success = document.getElementById('embed-success');
+
+            // Capturar datos para la pantalla de éxito
+            const name = document.getElementById('emb-name').value;
+            const company = document.getElementById('emb-company').value;
+            const role = document.getElementById('emb-role').value;
+            const sector = document.getElementById('emb-sector').value;
+            const dateVal = document.getElementById('emb-date').value;
+
+            // Formatear fecha para lectura humana
+            const formattedDate = new Date(dateVal).toLocaleString('es-PE', { 
+                weekday: 'long', 
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric', 
+                hour: '2-digit', 
+                minute: '2-digit' 
+            });
+
+            // Ocultar formulario, mostrar pantalla de carga
+            form.style.display = 'none';
+            loading.style.display = 'flex';
+
+            // Simular petición AJAX de envío
+            setTimeout(() => {
+                loading.style.display = 'none';
+                success.style.display = 'flex';
+
+                // Inyectar datos en la pantalla de confirmación
+                document.getElementById('reg-name').innerText = name;
+                document.getElementById('reg-company').innerText = company;
+                document.getElementById('reg-role').innerText = role;
+                document.getElementById('reg-sector').innerText = sector;
+                document.getElementById('reg-date').innerText = formattedDate;
+
+                // Desplazarse suavemente al inicio de la tarjeta para ver el mensaje de éxito
+                document.getElementById('contacto').scrollIntoView({ behavior: 'smooth' });
+            }, 1500);
+        }
+
+        /* ==========================================
+           6. CONTROL DE MODALES
+           ========================================== */
+
+        // Abrir Modal de Asesoría (CTA Principal)
+        function openBookingModal(origin) {
+            const modal = document.getElementById('bookingModal');
+            const sourceInput = document.getElementById('modal-conversion-source');
+            const subtitle = document.getElementById('modalOriginSubtitle');
+            
+            sourceInput.value = origin;
+            
+            // Personalizar subtítulo del modal según origen
+            if (origin.includes('Minería')) {
+                subtitle.innerText = "Sesión Técnica: Diagnóstico SST Minero - 30 Minutos sin costo";
+            } else if (origin.includes('Energía')) {
+                subtitle.innerText = "Sesión Técnica: Diagnóstico SST Eléctrico - 30 Minutos sin costo";
+            } else if (origin.includes('Industria')) {
+                subtitle.innerText = "Sesión Técnica: Diagnóstico SST Industrial - 30 Minutos sin costo";
+            } else {
+                subtitle.innerText = "Sesión Técnica de Diagnóstico SST - 30 Minutos sin costo";
+            }
+
+            // Limpiar estados anteriores del formulario
+            document.getElementById('modalBookingForm').reset();
+            document.getElementById('modal-success').style.display = 'none';
+            document.getElementById('modalBookingForm').style.display = 'block';
+            document.getElementById('modal-loading').style.display = 'none';
+
+            modal.classList.add('active');
+            document.body.classList.add('scroll-locked');
+        }
+
+        // Cerrar Modal de Asesoría
+        function closeBookingModal() {
+            const modal = document.getElementById('bookingModal');
+            modal.classList.remove('active');
+            document.body.classList.remove('scroll-locked');
+        }
+
+        // Envío de Formulario en Modal de Asesoría
+        function submitModalForm(event) {
+            event.preventDefault();
+            
+            const form = document.getElementById('modalBookingForm');
+            const loading = document.getElementById('modal-loading');
+            const success = document.getElementById('modal-success');
+
+            const name = document.getElementById('mod-name').value;
+            const company = document.getElementById('mod-company').value;
+            const role = document.getElementById('mod-role').value;
+            const sector = document.getElementById('mod-sector').value;
+            const dateVal = document.getElementById('mod-date').value;
+
+            const formattedDate = new Date(dateVal).toLocaleString('es-PE', { 
+                weekday: 'long', 
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric', 
+                hour: '2-digit', 
+                minute: '2-digit' 
+            });
+
+            form.style.display = 'none';
+            loading.style.display = 'flex';
+
+            setTimeout(() => {
+                loading.style.display = 'none';
+                success.style.display = 'flex';
+
+                document.getElementById('m-reg-name').innerText = name;
+                document.getElementById('m-reg-company').innerText = company;
+                document.getElementById('m-reg-role').innerText = role;
+                document.getElementById('m-reg-sector').innerText = sector;
+                document.getElementById('m-reg-date').innerText = formattedDate;
+            }, 1200);
+        }
+
+        // Abrir Modal de Cotización Directa (Directorio)
+        function openQuoteModal(providerName) {
+            const modal = document.getElementById('quoteModal');
+            
+            // Inyectar nombre del proveedor
+            document.getElementById('quote-provider-target').value = providerName;
+            document.getElementById('quote-provider-label').innerText = providerName;
+
+            // Resetear estados del formulario
+            document.getElementById('providerQuoteForm').reset();
+            document.getElementById('quote-success').style.display = 'none';
+            document.getElementById('providerQuoteForm').style.display = 'block';
+            document.getElementById('quote-loading').style.display = 'none';
+
+            modal.classList.add('active');
+            document.body.classList.add('scroll-locked');
+        }
+
+        // Cerrar Modal de Cotización
+        function closeQuoteModal() {
+            const modal = document.getElementById('quoteModal');
+            modal.classList.remove('active');
+            document.body.classList.remove('scroll-locked');
+        }
+
+        // Envío de Formulario de Cotización
+        function submitQuoteForm(event) {
+            event.preventDefault();
+            
+            const form = document.getElementById('providerQuoteForm');
+            const loading = document.getElementById('quote-loading');
+            const success = document.getElementById('quote-success');
+
+            const providerName = document.getElementById('quote-provider-target').value;
+            const clientName = document.getElementById('q-name').value;
+            const clientEmail = document.getElementById('q-email').value;
+
+            form.style.display = 'none';
+            loading.style.display = 'flex';
+
+            setTimeout(() => {
+                loading.style.display = 'none';
+                success.style.display = 'flex';
+
+                document.getElementById('quote-reg-provider').innerText = providerName;
+                document.getElementById('quote-reg-name').innerText = clientName;
+                document.getElementById('quote-reg-email').innerText = clientEmail;
+            }, 1200);
+        }
+
+        // Cerrar modales si se hace clic fuera del contenedor
+        window.addEventListener('click', (event) => {
+            const bookingModal = document.getElementById('bookingModal');
+            const quoteModal = document.getElementById('quoteModal');
+            
+            if (event.target === bookingModal) {
+                closeBookingModal();
+            }
+            if (event.target === quoteModal) {
+                closeQuoteModal();
+            }
+        });
+    </script>
+</body>
+</html>
